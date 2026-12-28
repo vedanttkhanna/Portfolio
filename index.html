@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vedant Khanna</title>
+<style id="css">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10252b;--soft:#4c6167;--page:#d9dfde;--card:rgba(255,255,255,.93)}
+html{background:var(--page);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#track{height:320vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+/* The device is drawn at a fixed size and scaled to fit. The hinge sits at x = 0. */
+#device{position:absolute;left:50%;top:46%;width:0;height:0}
+#device>svg{position:absolute;overflow:visible;width:1px;height:1px;pointer-events:none}
+#shadow{position:absolute;left:0;top:-290px;width:450px;height:620px;border-radius:60px;background:#0b1f2466;filter:blur(38px);transform-origin:0 50%}
+
+/* A pane holds one half of the picture plus 140px of bleed on every side. */
+.pane{position:absolute;top:-450px;width:720px;height:900px}
+.right{left:-140px}.left{left:-580px}
+#base{clip-path:inset(140px 140px 140px 140px round 0 44px 44px 0)}
+.layer{position:absolute;inset:0;background-size:1160px 900px}
+.right .layer{background-position:-440px 0}
+.left .layer{background-position:0 0}
+.screen{position:absolute;inset:140px;padding:24px}
+.lid{pointer-events:none;overflow:hidden;background:#05090a}
+.b1{filter:blur(5px)}.b2{filter:blur(13px)}.b3{filter:blur(28px)}
+.b1,.b2,.b3,.dark,.black{will-change:opacity}
+.right .b1{-webkit-mask:linear-gradient(90deg,#0000 21%,#000 40%);mask:linear-gradient(90deg,#0000 21%,#000 40%)}
+.right .b2{-webkit-mask:linear-gradient(90deg,#0000 32%,#000 60%);mask:linear-gradient(90deg,#0000 32%,#000 60%)}
+.right .b3{-webkit-mask:linear-gradient(90deg,#0000 48%,#000 80%);mask:linear-gradient(90deg,#0000 48%,#000 80%)}
+.left .b1{-webkit-mask:linear-gradient(270deg,#0000 19%,#000 22%);mask:linear-gradient(270deg,#0000 19%,#000 22%)}
+.left .b2{-webkit-mask:linear-gradient(270deg,#0000 19%,#000 34%);mask:linear-gradient(270deg,#0000 19%,#000 34%)}
+.left .b3{-webkit-mask:linear-gradient(270deg,#0000 28%,#000 58%);mask:linear-gradient(270deg,#0000 28%,#000 58%)}
+.dark,.black{position:absolute;inset:0}
+.dark,.black,.b1,.b2,.b3,.pane canvas{pointer-events:none}      /* shading must never catch clicks meant for the app beneath */
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;will-change:opacity}
+.black{background:#05090a}
+.right .dark{background:linear-gradient(90deg,#05090a66 19%,#05090ad9 48%,#05090a 80%)}
+.left .dark{background:linear-gradient(270deg,#05090a00 19%,#05090a99 40%,#05090af2 80%)}
+
+/* Home half: who, and the six apps */
+a{color:inherit;text-decoration:none}
+.home{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.card{background:var(--card);border-radius:26px;padding:22px}
+.name{white-space:nowrap;font-size:46px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.lead{font-size:18px;line-height:1.35;margin-top:14px;color:var(--soft)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 8px;background:rgba(255,255,255,.72);border-radius:30px;padding:24px 14px 20px}
+.app{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--ink);padding:0}
+.ico{width:80px;height:80px;border-radius:23px;display:grid;place-items:center;color:#fff;transition:transform .15s}
+.app:active .ico{transform:scale(.92)}
+.ico svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico .solid{fill:currentColor;stroke:none}
+:focus-visible{outline:3px solid #0a4bd6;outline-offset:3px;border-radius:8px}
+
+/* Unfolded half: the Spotify player, or whichever app is open */
+.music{height:100%;padding:16px;border-radius:26px;background:#823d3e;display:flex;flex-direction:column;justify-content:space-between}
+.music img{display:block;width:360px;height:360px;border-radius:12px;box-shadow:0 10px 26px #0004}
+.player{height:152px}
+.player iframe{display:block;width:100%;height:100%;border:0}
+.view{height:100%;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.bar h2{font-size:27px;letter-spacing:-.02em;line-height:1.2}
+.x{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;color:#fff}
+.x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.rows{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.row{flex:1;background:var(--card);border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.row h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.row p{font-size:14.5px;line-height:1.36;color:var(--soft);margin-top:4px}
+.go{display:block;font-size:14px;font-weight:600;color:#0b5f8f;margin-top:7px}
+a.row:hover .go,.pdf:hover{text-decoration:underline}
+.win{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+.place{font-size:32px;font-weight:700;letter-spacing:-.03em;width:58px;flex:none}
+.sheet{flex:1;min-height:0;margin:-4px 0 -14px;border-radius:14px;overflow:hidden;background:#fff;display:block}
+.sheet img{display:block;width:100%;height:100%;object-fit:contain}
+.pdf{margin:0 10px 0 auto;background:#fff;color:var(--ink);border-radius:18px;padding:8px 16px;font-weight:600;font-size:15px;line-height:20px}
+
+#ctl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:10px 18px 10px 10px;width:min(440px,calc(100vw - 32px))}
+#toggle{background:var(--ink);color:#fff;border-radius:11px;padding:10px 0;width:84px;flex:none;font-weight:600;font-size:15px}
+#angle{flex:1;min-width:0;accent-color:var(--ink)}
+#deg{width:44px;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="track"><main id="stage">
+  <div id="device">
+    <div id="shadow"></div>
+    <svg aria-hidden="true"><defs>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f1"/><stop offset=".12" stop-color="#8d999a"/><stop offset=".85" stop-color="#a9b4b4"/><stop offset="1" stop-color="#5d6a6c"/></linearGradient></defs>
+      <path id="baseBody" fill="#070b0c"/></svg>
+    <div id="base" class="pane right"><div class="layer" id="R"></div></div>
+    <svg aria-hidden="true"><path id="lidRim" fill="url(#metal)"/><path id="lidBody" fill="#070b0c" fill-rule="evenodd"/></svg>
+    <div id="outer" class="pane right lid" inert aria-hidden="true"></div>
+    <div id="inner" class="pane left lid"></div>
+  </div>
+  <div id="ctl">
+    <button id="toggle">Open</button>
+    <input id="angle" type="range" min="0" max="180" step="1" value="0" aria-label="Fold angle">
+    <output id="deg" for="angle">0°</output>
+  </div>
+</main></div>
+
+<template id="tR"><div class="screen"><div class="home">
+  <div class="card"><h1 class="name">Vedant Khanna</h1><p class="lead">Second-year B.Tech student building and evaluating RAG and LLM systems with active research in explainability and model evaluation.</p></div>
+  <nav class="apps" id="apps" aria-label="Apps"></nav>
+</div></div></template>
+
+<template id="home"><div class="screen"><div class="music"><a href="https://open.spotify.com/track/1hwJKpe0BPUsq6UUrwBWTw" target="_blank" rel="noopener"><img src="https://i.scdn.co/image/ab67616d0000b27397e3ca5aecb464f021c601d5" alt="Boulevard of Broken Dreams by Green Day, cover art. Open in Spotify"></a><div class="player"></div></div></div></template>
+
+<template id="projects"><div class="screen"><section class="view" aria-label="Projects"><div class="bar"><h2>Projects</h2></div><div class="rows">
+  <a class="row" href="https://github.com/vedanttkhanna/Speech_Separation_Soundwave" target="_blank" rel="noopener"><h3>Soundwave</h3><p>Separates overlapping voices, and works out for itself how many people are talking.</p><span class="go">View code</span></a>
+  <a class="row" href="https://github.com/vedanttkhanna/Karpathy_Twin" target="_blank" rel="noopener"><h3>Karpathy Digital Twin</h3><p>A RAG persona over 19 sources that adjusts how deeply it explains.</p><span class="go">View code</span></a>
+  <a class="row" href="https://github.com/vedanttkhanna/CROWDSAFE_app" target="_blank" rel="noopener"><h3>CrowdSafe</h3><p>Tracks pedestrians on video, flags unusual movement and scores crowd risk.</p><span class="go">View code</span></a>
+  <a class="row" href="https://github.com/Sarthakcodes007/Curebay" target="_blank" rel="noopener"><h3>AASHA</h3><p>An offline health assistant for rural care, by voice in English and Hindi.</p><span class="go">View code</span></a>
+</div></section></div></template>
+
+<template id="resume"><div class="screen"><section class="view" aria-label="Résumé"><div class="bar"><h2>Résumé</h2><a class="pdf" href="Vedant_Khanna_Resume.pdf" target="_blank" rel="noopener">Open PDF</a></div>
+  <a class="sheet" href="Vedant_Khanna_Resume.pdf" target="_blank" rel="noopener" tabindex="-1"><img src="resume.jpg" alt="Preview of Vedant Khanna’s résumé"></a>
+</section></div></template>
+
+<template id="achievements"><div class="screen"><section class="view" aria-label="Achievements"><div class="bar"><h2>Achievements</h2></div><div class="rows">
+  <a class="row win" href="https://github.com/vedanttkhanna/S.E.N.S.E" target="_blank" rel="noopener"><div class="place">1st</div><div><h3>Google Gemma Hackathon</h3><p>Of 150+ teams. A public safety system that sees, hears and remembers a scene, running on the device.</p><span class="go">View code</span></div></a>
+  <a class="row win" href="https://github.com/RishiiGamer2201/eurs-macvi2027-aimslabs-track1" target="_blank" rel="noopener"><div class="place">1st</div><div><h3>MaCVi at WACV</h3><p>Of 9+ labs. I built the colour correction, fine-tuned Restormer and DINOv3 segmenter fused into our final entry.</p><span class="go">View code</span></div></a>
+  <a class="row win" href="https://github.com/vedanttkhanna/Mireye_VoltTerra" target="_blank" rel="noopener"><div class="place">3rd</div><div><h3>Mireye (YC S26) × AIMS-DTU</h3><p>A platform that shows where to fund EV chargers now, and where the grid needs upgrading first.</p><span class="go">View code</span></div></a>
+</div></section></div></template>
+
+<script>
+const $=id=>document.getElementById(id);
+let cur=0,target=0;
+const W=440,H=620,BZ=10,T=13,P=2600;            // half width, height, bezel, thickness, viewing distance
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- content ---------- */
+const GH='<path class="solid" transform="translate(2 2) scale(1.75)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>';
+// name, colour, icon, then either a view that unfolds or a link that opens
+const APPS=[
+['Projects','#e4572e','<path d="M16 4l12 6-12 6L4 10zM4 16l12 6 12-6M4 22l12 6 12-6"/>','projects'],
+['Résumé','#3d3a8c','<path d="M8 3h11l6 6v20H8zM19 3v6h6M12 15h9M12 20h9M12 25h5"/>','resume'],
+['Achievements','#d98a00','<path d="M10 5h12v8a6 6 0 0 1-12 0zM10 7H5c0 5 2 7 5 7M22 7h5c0 5-2 7-5 7M16 19v5M11 28h10M12 28c0-3 2-4 4-4s4 1 4 4"/>','achievements'],
+['GitHub','#1b1f24',GH,'https://github.com/vedanttkhanna'],
+['LinkedIn','#0a66c2','<path class="solid" d="M5 12h5v15H5zM7.500 4.500a2.900 2.900 0 1 1 0 5.800 2.900 2.900 0 0 1 0-5.800zM13 12h4.800v2.100c.8-1.400 2.500-2.500 4.900-2.500 4.500 0 5.800 2.800 5.800 7V27h-5v-7.500c0-2-.5-3.600-2.600-3.600s-2.900 1.500-2.900 3.600V27h-5z"/>','https://www.linkedin.com/in/vedanttkhannaa/'],
+['LeetCode','#0b7a75','<path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/>','https://leetcode.com/u/vedant-thunder/']];
+$('tR').content.querySelector('#apps').innerHTML=APPS.map(([n,c,s,to])=>{
+  const inner=`<span class="ico" style="background:${c}"><svg viewBox="0 0 32 32" aria-hidden="true">${s}</svg></span>${n}`;
+  return to.startsWith('http')?`<a class="app" href="${to}" target="_blank" rel="noopener">${inner}</a>`:`<button class="app" data-view="${to}">${inner}</button>`}).join('');
+document.querySelectorAll('template').forEach(t=>t.content.querySelector('.bar')?.insertAdjacentHTML('beforeend','<button class="x" aria-label="Close app"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>'));
+
+/* Wallpaper: a loss landscape as filled contour bands, one picture across both halves */
+let wallCanvas;
+const wall=(()=>{const c=document.createElement('canvas'),k=1.5;c.width=1160*k;c.height=900*k;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height);
+  const pal=['#17455c','#1f6574','#35868a','#62a79b','#97c4a9','#c6dbb4','#ecdfa6','#f5c87f','#f0a765'].map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+  const f=(u,v)=>{const g=(a,b,s,t)=>Math.exp(-((u-a)**2/s+(v-b)**2/t));
+    return .15+.27/(1+Math.exp(-(u-.52)*22))+.5*g(.86,.12,.07,.12)-.16*g(.3,.66,.06,.1)+.1*g(.1,.12,.03,.06)-.3*g(.76,.9,.05,.07)+.045*Math.sin(u*9+v*5)};
+  for(let j=0,p=0;j<c.height;j++)for(let i=0;i<c.width;i++,p+=4){
+    const q=Math.max(0,Math.min(8.99,f(i/c.width,j/c.height)*9)),n=q|0,a=Math.min(1,(q-n)*14),A=pal[Math.max(0,n-1)],B=pal[n];
+    for(let z=0;z<3;z++)im.data[p+z]=A[z]+(B[z]-A[z])*a; im.data[p+3]=255}
+  x.putImageData(im,0,0);wallCanvas=c;return `url(${c.toDataURL('image/png')})`})();
+
+function layer(t,cls){const d=document.createElement('div');d.className='layer '+cls;d.style.backgroundImage=wall;d.append(t.content.cloneNode(true));d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return d}
+$('R').style.backgroundImage=wall;$('R').append($('tR').content.cloneNode(true));
+const VIEWS=['home','projects','resume','achievements'],lids={},sharp={},soft={};
+const mk=c=>{const e=document.createElement('div');e.className=c;return e};
+function liveBlur(id){return ['b1','b2','b3'].map(c=>{const l=layer($(id),c);l.inert=true;l.setAttribute('aria-hidden','true');return l})}
+for(const id of ['tR',...VIEWS]){sharp[id]=layer($(id),'');soft[id]=liveBlur(id)}
+for(const id of ['outer','inner'])lids[id]={el:$(id),dark:mk('dark'),black:mk('black')};
+let view='home';
+function mount(id,t){const L=lids[id],keep=id==='inner'?sharp.home:null;L.b=soft[t];
+  // The player's layer never leaves the page: detaching an iframe reloads it, which would stop the song.
+  if(keep){if(!keep.parentNode)L.el.append(keep);keep.style.visibility=t==='home'?'':'hidden'}
+  [...L.el.children].forEach(c=>c===keep||c.remove());
+  L.el.append(...(sharp[t]===keep?[]:[sharp[t]]),...L.b,L.dark,L.black)}
+let player=null;
+function loadPlayer(){                                               // Spotify is only contacted once the phone is opened
+  player=document.createElement('iframe');player.title='Spotify: Boulevard of Broken Dreams by Green Day';
+  player.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  player.src='https://open.spotify.com/embed/track/1hwJKpe0BPUsq6UUrwBWTw';
+  sharp.home.querySelector('.player').append(player)}
+mount('outer','tR');mount('inner','home');
+function setView(v){if(v===view)return;view=v;mount('inner',v);draw(cur);
+  if(cur>90&&!reduce.matches)sharp[v].firstElementChild.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
+
+/* Blurring live content every frame is slow, so each blurred copy is painted once and only faded after that.
+   Browsers without canvas filters keep the live CSS blur. */
+const BLUR=[[5,1],[13,.5],[28,.25]],
+  MASK={outer:[[.21,.40],[.32,.60],[.48,.80]],inner:[[.19,.22],[.19,.34],[.28,.58]]};
+async function bake(){
+  if(!('filter' in CanvasRenderingContext2D.prototype)||new URLSearchParams(location.search).has('live'))return;
+  // An image can't load outside files, so pictures are inlined first.
+  const inline=async u=>{const b=await(await fetch(u)).blob();return new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})};
+  const css=[...$('css').sheet.cssRules].map(r=>r.cssText).join('').replace(/^html\s*\{/,'.root{');
+  for(const t of ['tR',...VIEWS]){
+    const id=t==='tR'?'outer':'inner',bx=t==='tR'?440:0;
+    const box=document.createElement('div');box.className='root pane';box.style.cssText='left:0;top:0;background:none;color:#10252b;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;--ink:#10252b;--soft:#4c6167;--card:rgba(255,255,255,.93)';
+    box.append($(t).content.cloneNode(true));
+    for(const i of box.querySelectorAll('img'))i.src=await inline(i.getAttribute('src')).catch(()=>'data:,');
+    const st=document.createElement('style');st.textContent=css;box.prepend(st);
+    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900"><foreignObject width="720" height="900">${new XMLSerializer().serializeToString(box)}</foreignObject></svg>`);
+    await img.decode();
+    soft[t]=BLUR.map(([px,k],i)=>{
+      const c=document.createElement('canvas');c.width=720*k;c.height=900*k;const x=c.getContext('2d');x.filter=`blur(${px*k}px)`;
+      const flat=document.createElement('canvas');flat.width=c.width;flat.height=c.height;const y=flat.getContext('2d');
+      y.drawImage(wallCanvas,bx*1.5,0,1080,1350,0,0,c.width,c.height);y.drawImage(img,0,0,c.width,c.height);
+      x.drawImage(flat,0,0);x.filter='none';x.globalCompositeOperation='destination-in';
+      const [a,b]=MASK[id][i],g=id==='outer'?x.createLinearGradient(a*c.width,0,b*c.width,0):x.createLinearGradient((1-a)*c.width,0,(1-b)*c.width,0);
+      g.addColorStop(0,'#0000');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+      c.setAttribute('aria-hidden','true');return c});
+  }
+  mount('outer','tR');mount('inner',view);draw(cur);
+}
+
+/* ---------- geometry ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ramp=(v,a,b)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+// Outline of a panel in its own plane: u runs away from the hinge, v runs down.
+function outline(u0,u1,h,r,r0){const p=[],arc=(cx,cy,R,a)=>{for(let i=0;i<=8;i++){const q=a+i/8*Math.PI/2;p.push([cx+R*Math.cos(q),cy+R*Math.sin(q)])}};
+  arc(u0+r0,-h+r0,r0,Math.PI);arc(u1-r,-h+r,r,1.5*Math.PI);arc(u1-r,h-r,r,0);arc(u0+r0,h-r0,r0,Math.PI/2);return p}
+const body=outline(0,W+BZ,H/2+BZ,54,.5),cover=outline(BZ,W,H/2,44,5),inside=outline(0,W,H/2,44,0);
+let eye=W/2;
+const proj=(x,y,z)=>{const s=P/(P-z);return[eye+(x-eye)*s,y*s]};
+const place=(pts,th,n)=>{const c=Math.cos(th),s=Math.sin(th);return pts.map(([u,v])=>proj(u*c-n*s,v,u*s+n*c))};
+const d=p=>'M'+p.map(a=>a[0].toFixed(2)+' '+a[1].toFixed(2)).join('L')+'Z';
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=q=>{const o=[];for(const c of q){while(o.length>1){const[a,b]=o.slice(-2);if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0)break;o.pop()}o.push(c)}o.pop();return o};return half(p).concat(half(p.reverse()))}
+const poly=(p,ox)=>'polygon('+p.map(a=>(a[0]+ox).toFixed(2)+'px '+(a[1]+450).toFixed(2)+'px').join(',')+')';
+
+let scale=1;
+function draw(deg){
+  if(deg>1&&!player)loadPlayer();
+  const th=deg*Math.PI/180,q=ramp(deg,55,180);
+  eye=W/2*(1-q);                                                     // keeps the device centred as it widens
+  $('device').style.transform=`scale(${scale}) translateX(${-eye}px)`;
+  const flat=body.map(([u,v])=>proj(u,v,0));
+  $('baseBody').setAttribute('d',d(flat));
+  const outF=place(body,th,T),inF=place(body,th,0),edge=proj(W*Math.cos(th),0,W*Math.sin(th))[0],showOut=edge>0,closed=deg<.3,open=deg>179.7;
+  $('lidRim').setAttribute('d',closed?'':d(hull(outF.concat(inF))));
+  $('lidBody').setAttribute('d',d(showOut?outF:inF)+(closed?d(place(cover,th,T).reverse()):''));
+  const face=showOut?'outer':'inner';
+  $('outer').style.display=showOut&&!closed?'':'none';                // when shut, the live screen shows through
+  $('inner').style.display=showOut?'none':'';
+  const L=lids[face];
+  L.el.style.clipPath=showOut?poly(place(cover,th,T),140):poly(place(inside,th,0),580);
+  const blur=showOut?ramp(deg,1,42):1-ramp(deg,128,179),dk=showOut?ramp(deg,16,74):1-ramp(deg,88,158);
+  L.b[0].style.opacity=ramp(blur,0,.35);L.b[1].style.opacity=ramp(blur,.15,.7);L.b[2].style.opacity=ramp(blur,.45,1);
+  L.b.forEach(e=>e.style.visibility=+e.style.opacity?'':'hidden');
+  L.dark.style.opacity=dk;
+  L.black.style.opacity=.93*(showOut?ramp(deg,38,76):1-ramp(deg,84,138));   // nearly black when side-on
+  $('inner').inert=!open;$('inner').style.pointerEvents=open?'auto':'none';
+  $('shadow').style.transform=`translateX(${Math.min(0,edge)}px) scaleX(${(W+BZ-Math.min(0,edge))/450})`;
+  if(closed&&target===0&&!tween)setView('home');                      // shutting the phone returns to the home screen
+  $('angle').value=Math.round(deg);$('deg').value=Math.round(deg)+'°';
+  $('toggle').textContent=target>90?'Close':'Open';
+}
+
+/* ---------- motion: scroll, slider, drag and button all move one target angle ---------- */
+let tween=null,running=false,last=0,expectY=-1,shown=0;
+const range=()=>$('track').offsetHeight-innerHeight;
+const syncScroll=a=>{expectY=Math.round(a/180*range());scrollTo({top:expectY,behavior:'instant'})};
+const ease=t=>{let a=0,b=1,m=t;for(let i=0;i<18;i++){m=(a+b)/2;const x=3*.42*m*(1-m)**2+3*.16*m*m*(1-m)+m**3;x<t?a=m:b=m}return 3*m*m*(1-m)+m**3};
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(tween){const t=clamp((now-tween.t0)/900);cur=tween.from+(target-tween.from)*ease(t);if(t===1)tween=null}
+  else cur+=(target-cur)*(1-Math.exp(-dt*15));
+  if(!tween&&Math.abs(target-cur)<.05)cur=target;
+  draw(cur);
+  if(cur!==target||tween)requestAnimationFrame(tick);else running=false;
+}
+function wake(){
+  if(reduce.matches){const a=target>90?180:0;tween=null;if(a!==shown){shown=a;$('device').animate([{opacity:0},{opacity:1}],{duration:250})}cur=a;draw(a);return}
+  if(!running){running=true;last=performance.now();requestAnimationFrame(tick)}}
+function go(a){target=a;tween=null;syncScroll(a);wake()}
+function play(a){target=a;tween={from:cur,t0:performance.now()};syncScroll(a);wake()}
+
+addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;expectY=-1;tween=null;target=clamp(scrollY/range())*180;wake()},{passive:true});
+$('angle').oninput=e=>go(+e.target.value);
+$('toggle').onclick=()=>play(target>90?0:180);
+$('stage').addEventListener('click',e=>{
+  if(dragged){e.preventDefault();return}
+  const app=e.target.closest('[data-view]');
+  if(app){target=180;setView(app.dataset.view);play(180)}
+  else if(e.target.closest('.x'))setView('home');
+});
+$('stage').addEventListener('dragstart',e=>e.preventDefault());
+
+let grab=null,dragged=false;
+$('stage').addEventListener('pointerdown',e=>{dragged=false;if(e.button||e.target.closest('#ctl'))return;grab={x:e.clientX,c:Math.cos(cur*Math.PI/180)}});
+addEventListener('pointermove',e=>{if(!grab)return;const dx=e.clientX-grab.x;if(!dragged&&Math.abs(dx)<6)return;
+  if(!dragged){dragged=true;$('stage').setPointerCapture(e.pointerId)}
+  go(Math.acos(clamp(grab.c+dx/(W*scale),-1,1))*180/Math.PI)});
+for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>grab=null);
+
+function fit(){scale=Math.min(innerWidth*.94/(2*(W+BZ)),(innerHeight-90)*.95/(H*1.2),1.35);
+  $('device').style.top=(innerHeight-70)/2+'px';if(!tween)syncScroll(target);draw(cur)}
+addEventListener('resize',fit);
+history.scrollRestoration='manual';fit();const baked=bake().catch(e=>console.warn('Using live blur:',e));
+</script>
+</body>
+</html>
