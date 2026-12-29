@@ -20,6 +20,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* A pane holds one half of the picture plus 140px of bleed on every side. */
 .pane{position:absolute;top:-450px;width:720px;height:900px}
 .right{left:-140px}.left{left:-580px}
+/* Lock screen: sits over the home half; both share the wallpaper, so only the contents move */
+#lock{position:absolute;inset:0;width:100%;background:rgba(10,28,34,.5);color:#fff;text-align:center;transition:background .45s,visibility 0s .45s;visibility:hidden}
+#lock .screen{display:flex;flex-direction:column;align-items:center;padding:34px 24px 14px;opacity:0;transform:translateY(-90px);transition:opacity .3s,transform .45s cubic-bezier(.3,.7,.2,1)}
+.locked #lock{visibility:visible;transition:none}.locked #lock .screen{opacity:1;transform:none}
+#base:not(.locked) #lock{background:rgba(10,28,34,0)}
+#R .home{transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1)}
+.locked #R .home{opacity:0;transform:scale(.9)}
+#lock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#day{font-size:22px;font-weight:600;margin-top:14px}
+#time{font-size:124px;font-weight:600;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.note{margin-top:auto;width:100%;text-align:left;background:rgba(255,255,255,.9);color:var(--ink);border-radius:24px;padding:16px 20px}
+.note b{display:block;font-size:20px;letter-spacing:-.01em}.note span{display:block;font-size:17px;line-height:1.35;color:var(--soft);margin-top:2px}
+.hint{font-size:16px;font-weight:600;margin:22px 0 12px}
+.grip{width:140px;height:5px;border-radius:3px;background:#fff}
+@media (prefers-reduced-motion:reduce){#lock,#lock .screen,#R .home{transition-duration:0s!important;transition-delay:0s!important}}
 #base{clip-path:inset(140px 140px 140px 140px round 0 44px 44px 0)}
 .layer{position:absolute;inset:0;background-size:1160px 900px}
 .right .layer{background-position:-440px 0}
@@ -66,12 +81,13 @@ a{color:inherit;text-decoration:none}
 .x{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;color:#fff}
 .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .rows{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
-.row{flex:1;background:var(--card);border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.row{flex:1;background:var(--card);border-radius:22px;padding:10px 18px;display:flex;flex-direction:column;justify-content:center}
 .row h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
-.row p{font-size:14.5px;line-height:1.36;color:var(--soft);margin-top:4px}
-.go{display:block;font-size:14px;font-weight:600;color:#0b5f8f;margin-top:7px}
+.row p{font-size:16px;line-height:1.32;color:var(--soft);margin-top:4px}
+.go{display:block;font-size:15px;font-weight:600;color:#0b5f8f;margin-top:7px}
 a.row:hover .go,.pdf:hover{text-decoration:underline}
 .win{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+.win p{font-size:15px}
 .place{font-size:32px;font-weight:700;letter-spacing:-.03em;width:58px;flex:none}
 .sheet{flex:1;min-height:0;margin:-4px 0 -14px;border-radius:14px;overflow:hidden;background:#fff;display:block}
 .sheet img{display:block;width:100%;height:100%;object-fit:contain}
@@ -90,7 +106,12 @@ a.row:hover .go,.pdf:hover{text-decoration:underline}
     <svg aria-hidden="true"><defs>
       <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f1"/><stop offset=".12" stop-color="#8d999a"/><stop offset=".85" stop-color="#a9b4b4"/><stop offset="1" stop-color="#5d6a6c"/></linearGradient></defs>
       <path id="baseBody" fill="#070b0c"/></svg>
-    <div id="base" class="pane right"><div class="layer" id="R"></div></div>
+    <div id="base" class="pane right locked"><div class="layer" id="R"></div>
+      <button id="lock" aria-label="Unlock"><span class="screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg>
+        <span id="day"></span><span id="time"></span>
+        <span class="note"><b>Vedant Khanna</b><span>Projects, résumé and achievements inside.</span></span>
+        <span class="hint">Tap or swipe up to unlock</span><span class="grip"></span></span></button></div>
     <svg aria-hidden="true"><path id="lidRim" fill="url(#metal)"/><path id="lidBody" fill="#070b0c" fill-rule="evenodd"/></svg>
     <div id="outer" class="pane right lid" inert aria-hidden="true"></div>
     <div id="inner" class="pane left lid"></div>
@@ -223,11 +244,13 @@ const d=p=>'M'+p.map(a=>a[0].toFixed(2)+' '+a[1].toFixed(2)).join('L')+'Z';
 function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=q=>{const o=[];for(const c of q){while(o.length>1){const[a,b]=o.slice(-2);if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0)break;o.pop()}o.push(c)}o.pop();return o};return half(p).concat(half(p.reverse()))}
 const poly=(p,ox)=>'polygon('+p.map(a=>(a[0]+ox).toFixed(2)+'px '+(a[1]+450).toFixed(2)+'px').join(',')+')';
 
-let scale=1;
+let scale=1,size=1,dip=0,narrow=false;                              // size: scale at rest; dip: how far it pulls back mid-fold
 function draw(deg){
+  if(deg>.3)unlock();
   if(deg>1&&!player)loadPlayer();
   const th=deg*Math.PI/180,q=ramp(deg,55,180);
-  eye=W/2*(1-q);                                                     // keeps the device centred as it widens
+  eye=W/2*(1-(narrow?2:1)*q);                                        // centres the whole device, or on a narrow screen turns to the unfolded half
+  scale=size*(1-dip*Math.sin(th)**2);                                // the lid swings towards you, so step back to keep it in view
   $('device').style.transform=`scale(${scale}) translateX(${-eye}px)`;
   const flat=body.map(([u,v])=>proj(u,v,0));
   $('baseBody').setAttribute('d',d(flat));
@@ -251,6 +274,15 @@ function draw(deg){
   $('toggle').textContent=target>90?'Close':'Open';
 }
 
+/* ---------- lock screen ---------- */
+let locked=true,settling=true;                                       // settling: ignore scrolling until the unlock has played
+$('R').inert=true;
+const clock=()=>{const n=new Date();$('time').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('day').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});if(locked)setTimeout(clock,1000)};
+clock();
+function unlock(){if(!locked)return;locked=false;const keyed=document.activeElement===$('lock')&&$('lock').matches(':focus-visible');
+  $('base').classList.remove('locked');$('R').inert=false;$('lock').inert=true;setTimeout(()=>settling=false,450);
+  if(keyed)$('R').querySelector('.app').focus()}
+
 /* ---------- motion: scroll, slider, drag and button all move one target angle ---------- */
 let tween=null,running=false,last=0,expectY=-1,shown=0;
 const range=()=>$('track').offsetHeight-innerHeight;
@@ -270,25 +302,29 @@ function wake(){
 function go(a){target=a;tween=null;syncScroll(a);wake()}
 function play(a){target=a;tween={from:cur,t0:performance.now()};syncScroll(a);wake()}
 
-addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;expectY=-1;tween=null;target=clamp(scrollY/range())*180;wake()},{passive:true});
+addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;if(settling&&!target){unlock();syncScroll(0);return}expectY=-1;tween=null;target=clamp(scrollY/range())*180;wake()},{passive:true});
 $('angle').oninput=e=>go(+e.target.value);
-$('toggle').onclick=()=>play(target>90?0:180);
+$('lock').onclick=()=>{if(!dragged)unlock()};
+$('toggle').onclick=()=>{if(locked){unlock();setTimeout(()=>play(180),380)}else play(target>90?0:180)};
 $('stage').addEventListener('click',e=>{
-  if(dragged){e.preventDefault();return}
+  if(dragged&&e.detail){e.preventDefault();return}                   // detail is 0 for keyboard clicks, which are never drags
   const app=e.target.closest('[data-view]');
   if(app){target=180;setView(app.dataset.view);play(180)}
-  else if(e.target.closest('.x'))setView('home');
+  else if(e.target.closest('.x'))narrow?play(0):setView('home');       // on a narrow screen the apps are on the other half
 });
 $('stage').addEventListener('dragstart',e=>e.preventDefault());
 
 let grab=null,dragged=false;
-$('stage').addEventListener('pointerdown',e=>{dragged=false;if(e.button||e.target.closest('#ctl'))return;grab={x:e.clientX,c:Math.cos(cur*Math.PI/180)}});
-addEventListener('pointermove',e=>{if(!grab)return;const dx=e.clientX-grab.x;if(!dragged&&Math.abs(dx)<6)return;
+$('stage').addEventListener('pointerdown',e=>{dragged=false;if(e.button||e.target.closest('#ctl'))return;grab={x:e.clientX,y:e.clientY,c:Math.cos(cur*Math.PI/180)}});
+addEventListener('pointermove',e=>{if(!grab)return;if(locked){if(grab.y-e.clientY>30){unlock();grab=null;dragged=true}return}const dx=e.clientX-grab.x;if(!dragged&&Math.abs(dx)<6)return;
   if(!dragged){dragged=true;$('stage').setPointerCapture(e.pointerId)}
   go(Math.acos(clamp(grab.c+dx/(W*scale),-1,1))*180/Math.PI)});
 for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>grab=null);
 
-function fit(){scale=Math.min(innerWidth*.94/(2*(W+BZ)),(innerHeight-90)*.95/(H*1.2),1.35);
+function fit(){
+  narrow=innerWidth<690&&innerHeight>innerWidth;
+  size=Math.min(innerWidth*.93/(narrow?W+BZ:2*(W+BZ)),(innerHeight-150)/(H+2*BZ),1.6);
+  dip=1-Math.min(1,(innerHeight-78)/(size*(H+2*BZ)*P/(P-W)));
   $('device').style.top=(innerHeight-70)/2+'px';if(!tween)syncScroll(target);draw(cur)}
 addEventListener('resize',fit);
 history.scrollRestoration='manual';fit();const baked=bake().catch(e=>console.warn('Using live blur:',e));
