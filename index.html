@@ -27,7 +27,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #lock .screen{display:flex;flex-direction:column;align-items:center;padding:34px 24px 14px;opacity:0;transform:translateY(-90px);transition:opacity .3s,transform .45s cubic-bezier(.3,.7,.2,1)}
 .locked #lock{visibility:visible;transition:none}.locked #lock .screen{opacity:1;transform:none}
 #base:not(.locked) #lock{background:rgba(255,255,255,0)}
-#R .home{transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1)}
 .locked #R .home{opacity:0;transform:scale(.9)}
 #R .app{transition:transform .65s cubic-bezier(.2,1.45,.4,1),opacity .3s}
 .locked #R .app{transform:translateY(70px) scale(.4);opacity:0}
@@ -96,7 +95,28 @@ a{color:inherit;text-decoration:none}
 .ico .brand{stroke:none}
 .dock .ico{width:52px;height:52px;border-radius:13px}
 .ico{overflow:hidden}
-.ico svg.art{width:100%;height:100%}
+.pile{background:#dfdfe4;grid-template-columns:repeat(3,16px);grid-auto-rows:16px;gap:4px;place-content:start center;padding-top:6px;box-shadow:none}
+.mini{width:16px;height:16px;border-radius:4.500px;box-shadow:none}
+.ico .mini svg{width:12px;height:12px}
+#R .home{filter:blur(0);transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1),filter .3s}
+#R.infolder .home{filter:blur(14px);opacity:.45}
+.folder{position:absolute;inset:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.35)}
+.folder h2{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.panel{width:364px;min-height:300px;padding:30px 14px;border-radius:46px;background:rgba(226,226,232,.92);display:grid;grid-template-columns:repeat(3,112px);justify-content:center;align-content:start;row-gap:26px}
+#R .panel .app{transition:none;text-shadow:none}
+.panel .ico{width:74px;height:74px;border-radius:18px}
+.panel .ico svg{width:48px;height:48px}
+
+/* One page per project or role */
+.big{width:104px;height:104px;border-radius:25px;flex:none}
+.big svg{width:70px!important;height:70px!important}
+.hero{display:flex;align-items:center;gap:18px;padding:8px 6px 6px}
+.hero p{font-size:18px;line-height:1.32;letter-spacing:-.01em}
+.facts{border:1.5px solid #000;border-radius:26px;overflow:hidden}
+.facts div{display:flex;gap:12px;padding:15px 16px;font-size:16px;line-height:1.3}
+.facts div+div{border-top:1px solid var(--line)}
+.facts dt{width:84px;flex:none;color:var(--soft)}
+.page .made{display:grid;place-items:center;margin-top:auto}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
 
 /* Search: everything on the phone in one list */
@@ -133,10 +153,6 @@ a.row:active{background:#e5e5ea}
 a.row:hover{background:#f5f5f7}
 .pdf:hover{text-decoration:underline}
 .foot{font-size:15px;line-height:18px;color:var(--soft);padding:0 16px;margin-top:-3px}
-.logo{width:60px;height:60px;border-radius:14px;flex:none}
-.logo svg{width:36px;height:36px}
-/* Project and experience logos: black line drawings on white, one accent colour each */
-.ink{background:#fff;color:#000;box-shadow:var(--edge)}
 .place{font-size:30px;font-weight:700;letter-spacing:-.03em;width:60px;text-align:center;flex:none}
 .sheet{flex:1;min-height:0;margin:-4px 0 -14px;border-radius:14px;overflow:hidden;background:#fff;display:block}
 .sheet img{display:block;width:100%;height:100%;object-fit:contain}
@@ -197,19 +213,6 @@ a.row:hover{background:#f5f5f7}
 
 <template id="home"><div class="screen"><div class="music"><a href="https://open.spotify.com/track/1hwJKpe0BPUsq6UUrwBWTw" target="_blank" rel="noopener"><img src="https://i.scdn.co/image/ab67616d0000b27397e3ca5aecb464f021c601d5" alt="Boulevard of Broken Dreams by Green Day, cover art. Open in Spotify"></a><div class="player"></div></div></div></template>
 
-<template id="projects"><div class="screen"><section class="view" aria-label="Projects"><div class="bar"><h2>Projects</h2></div><div class="rows">
-  <a class="row" href="https://github.com/vedanttkhanna/Speech_Separation_Soundwave" target="_blank" rel="noopener"><div class="ico logo ink"><svg class="art" data-art="soundwave"></svg></div><div><h3>Soundwave</h3><p>Separates overlapping voices and counts how many people are talking.</p></div></a>
-  <a class="row" href="https://github.com/vedanttkhanna/Karpathy_Twin" target="_blank" rel="noopener"><div class="ico logo ink"><svg class="art" data-art="twin"></svg></div><div><h3>Karpathy Digital Twin</h3><p>A RAG persona over 19 sources that adjusts how deeply it explains.</p></div></a>
-  <a class="row" href="https://github.com/vedanttkhanna/CROWDSAFE_app" target="_blank" rel="noopener"><div class="ico logo ink"><svg class="art" data-art="crowd"></svg></div><div><h3>CrowdSafe</h3><p>Tracks people on video and flags unusual or risky movement.</p></div></a>
-  <a class="row" href="https://github.com/Sarthakcodes007/Curebay" target="_blank" rel="noopener"><div class="ico logo ink"><svg class="art" data-art="heart"></svg></div><div><h3>AASHA</h3><p>An offline health assistant for rural care, in spoken English and Hindi.</p></div></a>
-</div><p class="foot">Tap a project to see its code on GitHub.</p></section></div></template>
-
-<template id="experience"><div class="screen"><section class="view" aria-label="Experience"><div class="bar"><h2>Experience</h2></div><div class="rows">
-  <div class="row"><div class="ico logo ink"><svg class="art" data-art="xray"></svg></div><div><h3>AI/ML Research Intern</h3><p class="when">DTU, June to August 2026</p><p>Benchmarked CNN and vision transformer models on COVID-19 chest X-rays, then explained them with Grad-CAM and LIME.</p></div></div>
-  <div class="row"><div class="ico logo ink"><svg class="art" data-art="network"></svg></div><div><h3>Co-head, AIMS DTU</h3><p class="when">September 2025 to October 2026</p><p>Contributed to research and peer learning in DTU’s AI and machine learning society.</p></div></div>
-  <div class="row"><div class="ico logo ink"><svg class="art" data-art="sub"></svg></div><div><h3>Member, AUV DTU</h3><p class="when">September 2025 to November 2026</p><p>Built computer vision pipelines that help an autonomous underwater vehicle navigate.</p></div></div>
-</div></section></div></template>
-
 <template id="search"><div class="screen"><section class="view" aria-label="Search"><div class="bar"><h2>Search</h2></div><input class="query" type="text" placeholder="Projects, awards, roles" aria-label="Search this phone"><div class="hits"></div><p class="none" hidden>No results</p></section></div></template>
 
 <template id="resume"><div class="screen"><section class="view" aria-label="Résumé"><div class="bar"><h2>Résumé</h2><a class="pdf" href="Vedant_Khanna_Resume.pdf" target="_blank" rel="noopener">Open PDF</a></div>
@@ -229,88 +232,60 @@ const W=440,H=620,BZ=10,T=13,P=2600;            // half width, height, bezel, th
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- content ---------- */
-/* ---------- icons: small line drawings that run on a clock, on a 64-unit grid ---------- */
-// Each entry is [the look of each stroke, t => the path of each stroke].
-const TAU=2*Math.PI,{sin,cos,PI}=Math;
-const line=(p,z)=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+(z?'Z':''),dots=p=>p.map(q=>`M${q[0].toFixed(1)} ${q[1].toFixed(1)}h0`).join('');
-const run=(a,b,n,f)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n)),ringAt=(x,y,R,q=1)=>`M${(x-R).toFixed(1)} ${y.toFixed(1)}a${R.toFixed(1)} ${(R*q).toFixed(1)} 0 1 0 ${(2*R).toFixed(1)} 0a${R.toFixed(1)} ${(R*q).toFixed(1)} 0 1 0 ${(-2*R).toFixed(1)} 0`;
-const st=(c,w,o=1)=>`stroke="${c}" stroke-width="${w}" opacity="${o}"`;
-const HYPER=Array.from({length:16},(_,i)=>[1,2,4,8].map(b=>i&b?1:-1)),HE=HYPER.flatMap((_,i)=>[1,2,4,8].filter(b=>!(i&b)).map(b=>[i,i|b]));
-const PHI=(1+5**.5)/2,ICO=[-1,1].flatMap(a=>[-PHI,PHI].flatMap(b=>[[0,a,b],[a,b,0],[b,0,a]])),IE=ICO.flatMap((p,i)=>ICO.map((q,j)=>[i,j]).filter(([i,j])=>j>i&&Math.abs(Math.hypot(...ICO[i].map((v,k)=>v-ICO[j][k]))-2)<.01));
-const ORBIT=(k,a)=>{const h=k*PI/3+.3,x=25*cos(a),y=9.5*sin(a);return [32+x*cos(h)-y*sin(h),32+x*sin(h)+y*cos(h)]};
-const CUP=[[8,15],[12,15.2],[17,14.6],[22,13],[27,10],[31,6],[34,2.8],[42,2.6],[45,5],[48,10],[54,11]];
-const CROWD=[[12,16],[25,11],[40,13],[53,19],[11,32],[22,27],[50,33],[15,47],[28,53],[42,51],[54,47],[36,24]];
-const bust=(t,far)=>run(9,57,15,y=>{const h=y<34?Math.sqrt(Math.max(0,156-(y-21.5)**2)):0,b=y>40?22*Math.sqrt(Math.max(0,1-((58-y)/19)**2)):0,w=Math.max(h,b,y>30&&y<44?5.5:0),g=far*(2.5+1.8*sin(t*2+y*.5)+(sin(t*1.7+y*.13)>.93?5:0));
-  return w>1?`M${(far?33.5+g:30.5-w).toFixed(1)} ${y.toFixed(1)}H${(far?32+w+g:30.5).toFixed(1)}`:''}).join('');
-const beatAt=t=>{const p=t*1.1%1;return Math.exp(-((p-.1)**2)/.002)+.55*Math.exp(-((p-.32)**2)/.003)};
-const ECG=u=>{const p=((u%1)+1)%1,g=(c,w,h)=>h*Math.exp(-((p-c)**2)/w);return g(.3,.002,-3)+g(.42,.0004,5)+g(.47,.0005,-17)+g(.52,.0004,8)+g(.7,.004,-4)};
-const ART={
-  // Projects: a four-dimensional cube, turning through the fourth dimension
-  cube:[[st('#fff',1.5,.45),st('#fff',2.3),st('#fff',5)],t=>{const a=t*.55,b=t*.33+.5,V=HYPER.map(([x,y,z,w])=>{[x,w]=[x*cos(a)-w*sin(a),x*sin(a)+w*cos(a)];[y,z]=[y*cos(b)-z*sin(b),y*sin(b)+z*cos(b)];[x,z]=[x*cos(.6)-z*sin(.6),x*sin(.6)+z*cos(.6)];
-      const k=2.6/(3.6-w),m=7/(8-z*k);return [32+x*k*m*14.5,32+y*k*m*14.5,w]}),E=n=>HE.filter(([i,j])=>(V[i][2]+V[j][2]>0)==n).map(([i,j])=>line([V[i],V[j]])).join('');return [E(false),E(true),dots(V.filter(v=>v[2]>0))]}],
-  // Experience: an atom with three electrons, one for each role
-  atom:[[st('#fff',1.5,.55),st('#fff',3,.6),st('#fff',7),st('#fff',11)],t=>{const A=[0,1,2].map(k=>t*(1.5+k*.35)+k*2.1);return [[0,1,2].map(k=>line(run(0,TAU,40,a=>ORBIT(k,a)),1)).join(''),A.map((a,k)=>line(run(a-1,a,9,v=>ORBIT(k,v)))).join(''),dots(A.map((a,k)=>ORBIT(k,a))),'M32 32h0']}],
-  // Résumé: a page whose lines of text are signals
-  page:[['stroke="#000" stroke-width="2.4" fill="#fff"',st('#000',2.4),st('#000',2.2)],t=>['M15 8H39L50 19V56H15Z','M39 8V19H50',[25,32,39,46].map((y,k)=>line(run(21,k==3?35:44,46,x=>[x,y+2.8*sin(x*(.62+k*.07)-t*4)*Math.exp(-((x-21-((t*11+k*9)%44)+10)**2)/60)]))).join('')]],
-  // Achievements: a trophy as a turning wireframe
-  trophy:[[st('#ffc53d',1.1,.4),st('#ffc53d',1.7),st('#ffc53d',2.6)],t=>{const at=(h,R,a)=>[32+R*cos(a),h+2+R*sin(a)*.24],M=n=>Array.from({length:10},(_,i)=>i*TAU/10+t*.8).filter(a=>(sin(a)>0)==n).map(a=>line(CUP.map(([h,R])=>at(h,R,a)))).join(''),
-      R=[0,2,4,7,9,10].map(i=>ringAt(32,CUP[i][0]+2,CUP[i][1],.24)).join(''),H=[0,PI].map(o=>line(run(0,1,14,u=>at(12+15*u,14.8-4.8*u*u+9.5*sin(u*PI)**.8,t*.8+o)))).join('');return [M(false),R+M(true),H]}],
-  // Soundwave: one tangled signal becomes two voices
-  soundwave:[[st('#000',2.3),st('#000',2.3),st('#0a84ff',2.6)],t=>{const A=x=>sin(x*.45-t*3.2),B=x=>sin(x*.95-t*4.4+1),e=x=>.35+.65*sin(x*.21-t*1.6)**2,s=x=>{const u=Math.min(1,Math.max(0,(x-27)/14));return u*u*(3-2*u)};
-      return [line(run(6,27,44,x=>[x,32+(A(x)*6.5+B(x)*6)*e(x)])),line(run(27,58,62,x=>[x,32-14*s(x)+(A(x)*6.5+B(x)*6*(1-s(x)))*e(x)])),line(run(27,58,62,x=>[x,32+14*s(x)+(B(x)*6+A(x)*6.5*(1-s(x)))*e(x)]))]}],
-  // Karpathy Digital Twin: a person and the hologram that follows
-  twin:[[st('#af52de',2.1),st('#000',2.1)],t=>[bust(t,1),bust(t,0)]],
-  // CrowdSafe: a tracker locked on to one person
-  crowd:[[st('#000',5.6),st('#ff3b30',6.4),st('#ff3b30',2.3)],t=>{const p=CROWD.map(([x,y],i)=>[x+2.6*sin(t*(.8+i%3*.3)+i*2),y+2.6*cos(t*(.7+i%4*.25)+i)]),q=[33+7*sin(t*.7),37+5*sin(t*1.1+1)],z=9+.8*sin(t*4),c=4.5;
-      const P=p.map(([x,y])=>{const dx=x-q[0],dy=y-q[1],d=Math.hypot(dx,dy),k=d<16?16/d:1;return [q[0]+dx*k,q[1]+dy*k]});return [dots(P),dots([q]),[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>line([[q[0]+a*z,q[1]+b*(z-c)],[q[0]+a*z,q[1]+b*z],[q[0]+a*(z-c),q[1]+b*z]])).join('')]}],
-  // AASHA: a heart that beats in time with its trace
-  heart:[[st('#000',2.4),st('#ff2d55',2.5),st('#ff2d55',6)],t=>{const k=1.42*(1+.09*beatAt(t)),y=x=>33+ECG((x-52)/46+t*1.1-.02);return [line(run(0,TAU,50,a=>[32+k*16*sin(a)**3,31-k*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))]),1),line(run(6,52,110,x=>[x,y(x)])),dots([[52,y(52)]])]}],
-  // AI/ML research intern: a chest X-ray and the spot the model is looking at
-  xray:[['stroke="none" fill="#ff3b30" opacity=".2"','stroke="none" fill="#ff3b30" opacity=".45"',st('#000',2.2),st('#ff3b30',1.9)],t=>{const b=1+.05*sin(t*1.6),x=43+3*sin(t*.8),y=33+7*sin(t*.55),R=k=>3.5+k*4.2+.8*sin(t*2.4-k);
-      return [ringAt(x,y,R(2)),ringAt(x,y,R(1)),'M32 7V57'+[0,1,2,3,4].map(i=>{const w=b*[15,20,22.5,23,20][i],h=13+i*8.5;return [-1,1].map(d=>`M32 ${h}C${(32+d*w*.7).toFixed(1)} ${h-5} ${(32+d*w*1.15).toFixed(1)} ${h+3} ${(32+d*w*.9).toFixed(1)} ${h+10}`).join('')}).join(''),ringAt(x,y,R(0))]}],
-  // AIMS DTU: a network in three dimensions
-  network:[[st('#000',1.2,.35),st('#000',2),st('#000',5.6),st('#ff9500',6.6)],t=>{const a=t*.6,b=.45+.3*sin(t*.4),V=ICO.map(([x,y,z])=>{[x,z]=[x*cos(a)-z*sin(a),x*sin(a)+z*cos(a)];[y,z]=[y*cos(b)-z*sin(b),y*sin(b)+z*cos(b)];const k=13*7/(7-z);return [32+x*k,32+y*k,z]}),E=n=>IE.filter(([i,j])=>(V[i][2]+V[j][2]>0)==n).map(([i,j])=>line([V[i],V[j]])).join('');
-      const [i,j]=IE[(t*.9|0)*7%IE.length],u=t*.9%1;return [E(false),E(true),dots(V.filter(v=>v[2]>-.6)),dots([[V[i][0]+(V[j][0]-V[i][0])*u,V[i][1]+(V[j][1]-V[i][1])*u]])]}],
-  // AUV DTU: an underwater vehicle listening ahead
-  sub:[[st('#0a84ff',2.1),st('#000',2.4),st('#000',2.4)].concat([0,1,2].map(()=>st('#0a84ff',2.2))),t=>{const y=36+1.8*sin(t*1.4),p=9+5*Math.abs(sin(t*7)),W=k=>{const u=(t*.55+k/3)%1,R=5+u*19;return line(run(-.62,.62,12,a=>[41+R*cos(a),y+R*sin(a)]))};
-      return [line(run(5,59,54,x=>[x,13+2*sin(x*.32+t*2)])),`M16 ${(y-7).toFixed(1)}H33a7 7 0 0 1 0 14H16a7 7 0 0 1 0-14ZM20 ${(y-7).toFixed(1)}v-6h8v6M33 ${y.toFixed(1)}h0`,`M9 ${y.toFixed(1)}H5M5 ${(y-p/2).toFixed(1)}v${p.toFixed(1)}`,W(0),W(1),W(2)]}]};
-// Profiles: the real marks, sending out contour lines like the wallpaper. [mark, tile colour, mark colour]
-const ECHO={github:['M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',[13,17,23],[255,255,255]],linkedin:['M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564z',[10,102,194],[255,255,255]],leetcode:['M13.483 0a1.37 1.37 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.3 5.3 0 0 0-1.209 2.104a5 5 0 0 0-.125.513a5.5 5.5 0 0 0 .062 2.362a6 6 0 0 0 .349 1.017a5.9 5.9 0 0 0 1.271 1.818l4.277 4.193l.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.38 1.38 0 0 0-1.951-.003l-2.396 2.392a3.02 3.02 0 0 1-4.205.038l-.02-.019l-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.7 2.7 0 0 1 .066-.523a2.55 2.55 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0m-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382a1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382a1.38 1.38 0 0 0-1.38-1.382z',[255,161,22],[0,0,0]],youtube:['M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z',[255,0,0],[255,255,255]]};
-const rgb=c=>`rgb(${c.map(Math.round)})`;
-function paint(svg,t){const n=svg.dataset.art,e=ECHO[n];
-  if(!e){const d=ART[n][1](t);d.forEach((v,i)=>svg.children[i].setAttribute('d',v));
-    if(n==='sub')for(let k=0;k<3;k++)svg.children[3+k].setAttribute('opacity',(1-(t*.55+k/3)%1).toFixed(2));return}
-  const c=svg.firstElementChild.children;
-  for(let k=0;k<4;k++){const d=(3-k+t*.35%1)*5.2,a=Math.min(1,d/3)*Math.max(0,1-d/21)*.95,q=1.15;   // widths are in the mark's own units
-    c[2*k].setAttribute('stroke-width',((2*d+1.7)/q).toFixed(2));c[2*k].setAttribute('stroke',rgb(e[1].map((v,i)=>v+(e[2][i]-v)*a)));c[2*k+1].setAttribute('stroke-width',(Math.max(0,2*d-1.7)/q).toFixed(2))}}
-function fillArt(root){root.querySelectorAll('svg.art').forEach(s=>{const n=s.dataset.art,e=ECHO[n];s.setAttribute('viewBox','0 0 64 64');s.setAttribute('aria-hidden','true');
-  s.innerHTML=e?`<g transform="translate(18.2 18.2) scale(1.15)">${Array.from({length:8},()=>`<path stroke="${rgb(e[1])}" d="${e[0]}"/>`).join('')}<path stroke="none" fill="${rgb(e[2])}" d="${e[0]}"/></g>`:ART[n][0].map(a=>`<path ${a}/>`).join('');paint(s,1.3)})}
-const drawings=document.getElementsByClassName('art');
-function runArt(dt){for(const s of drawings){const b=s.boss||(s.boss=s.closest('.app,.row')),out=!$('R').contains(s);if(out&&cur<8)continue;
-  s.t=(s.t??1.3)+dt*(b.matches(':hover')?2.6:1);paint(s,s.t)}}
-
-// name, colour, drawing (see ART), then either a view that unfolds or a link that opens
+/* ---------- icons: simple symbols on a 32-unit grid; projects and roles are white on black ---------- */
+const solid=d=>`<path class="solid" d="${d}"/>`,disc=(x,y,r)=>`<circle class="solid" cx="${x}" cy="${y}" r="${r}"/>`;
+// Each folder holds apps: id, label, full name, one line, colour, symbol, facts from the résumé, and a link when there is code to show.
+const FOLDERS={
+projects:{name:'Projects',kind:'Project',apps:[
+ {id:'soundwave',label:'Soundwave',name:'Soundwave',about:'Separates overlapping voices and counts how many people are talking.',bg:'#000',
+  svg:'<path stroke-width="3" d="M6 13v6M11 8v16M16 4.500v23M21 10v12M26 13.500v5"/>',
+  facts:[['Speakers','1 to 4, without being told how many'],['Model','SepReformer and SepTDA, in PyTorch'],['Live app','Play back each speaker separately']],url:'https://github.com/vedanttkhanna/Speech_Separation_Soundwave'},
+ {id:'twin',label:'Karpathy Twin',name:'Karpathy Digital Twin',about:'A RAG persona over 19 sources that adjusts how deeply it explains.',bg:'#000',
+  svg:disc(16,10.5,5.5)+solid('M5 27.500c0-6 4.500-9.500 11-9.500s11 3.500 11 9.500z'),
+  facts:[['Knowledge','2,100 chunks from 19 sources'],['Search','Hybrid RAG: BM25 and semantic'],['Graph','28 nodes and 70 edges']],url:'https://github.com/vedanttkhanna/Karpathy_Twin'},
+ {id:'crowdsafe',label:'CrowdSafe',name:'CrowdSafe',about:'Tracks people on video and flags unusual or risky movement.',bg:'#000',
+  svg:'<path stroke-width="2.600" d="M4 10V7a3 3 0 0 1 3-3h3M22 4h3a3 3 0 0 1 3 3v3M28 22v3a3 3 0 0 1-3 3h-3M10 28H7a3 3 0 0 1-3-3v-3"/>'+disc(16,16,5),
+  facts:[['Tracking','20+ people with 140 ms latency'],['Vision','YOLOv8, DeepSORT, LSTM autoencoder'],['Forecast','7 LSTM models, trained on ETH/UCY']],url:'https://github.com/vedanttkhanna/CROWDSAFE_app'},
+ {id:'aasha',label:'AASHA',name:'AASHA',about:'An offline health assistant for rural care, in spoken English and Hindi.',bg:'#000',
+  svg:solid('M16 28C8.300 22.300 3.500 17.700 3.500 12.100 3.500 8.200 6.400 5.500 9.900 5.500c2.500 0 4.700 1.300 6.100 3.500 1.400-2.200 3.600-3.500 6.100-3.500 3.500 0 6.400 2.700 6.400 6.600C28.500 17.700 23.700 22.300 16 28z'),
+  facts:[['Voice','English and Hindi, with an offline LLM'],['Reading','Printed text, about 85–90% accurate'],['Checks','Breathing risk, skin and anaemia']],url:'https://github.com/Sarthakcodes007/Curebay'}]},
+experience:{name:'Experience',kind:'Experience',apps:[
+ {id:'intern',label:'AI/ML Intern',name:'AI/ML Research Intern',about:'Benchmarked CNN and vision transformer models on COVID-19 chest X-rays, then explained them with Grad-CAM and LIME.',bg:'#000',
+  svg:'<path stroke-width="2.200" d="M16 4.500v8.500M16 13l-3 3M16 13l3 3"/>'+solid('M12.300 9.500C8.500 9.700 4.700 16.500 4.300 23.300c-.2 3.300 1.900 4.300 4.800 3.300 3.200-1.100 4.700-2 4.700-5V11c0-1-.6-1.500-1.500-1.500zM19.700 9.500c3.800.2 7.600 7 8 13.800.2 3.300-1.900 4.300-4.800 3.300-3.200-1.100-4.700-2-4.700-5V11c0-1 .6-1.500 1.500-1.500z'),
+  facts:[['Where','Delhi Technological University'],['When','June to August 2026'],['Led by','Prof. Dr. Dinesh Kumar Vishwakarma'],['Models','EfficientNet and DeiT']]},
+ {id:'aims',label:'AIMS DTU',name:'Co-head, AIMS DTU',about:'Contributed to research and peer learning in DTU’s AI and machine learning society.',bg:'#000',
+  svg:'<path stroke-width="2.400" d="M16 8L7.500 23h17z"/>'+disc(16,8,4)+disc(7.5,23,4)+disc(24.5,23,4),
+  facts:[['Role','Co-head'],['When','September 2025 to October 2026']]},
+ {id:'auv',label:'AUV DTU',name:'Member, AUV DTU',about:'Built computer vision pipelines that help an autonomous underwater vehicle navigate.',bg:'#000',
+  svg:solid('M11.500 12V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4h4.500a6 6 0 0 1 0 12H10a6 6 0 0 1 0-12z')+'<circle cx="21.500" cy="18" r="2.300" fill="#000" stroke="none"/>',
+  facts:[['Role','Member'],['When','September 2025 to November 2026']]}]}};
+const tile=(a,cls)=>`<span class="ico ${cls||''}" style="background:${a.bg}"><svg viewBox="0 0 32 32" aria-hidden="true">${a.svg}</svg></span>`;
+// name, colour, drawing (see ART), then a folder, a view that unfolds or a link that opens
 const APPS=[
-['Projects','linear-gradient(#1a9bff,#0a5cf0)','cube','projects'],
-['Experience','linear-gradient(#ff5145,#e3121c)','atom','experience'],
-['Résumé','linear-gradient(#ffe03d,#ffc800)','page','resume'],
-['Achievements','linear-gradient(#2a2a2e,#000)','trophy','achievements'],
-['GitHub','#0d1117','github','https://github.com/vedanttkhanna'],
-['LinkedIn','#0a66c2','linkedin','https://www.linkedin.com/in/vedanttkhannaa/'],
-['LeetCode','#ffa116','leetcode','https://leetcode.com/u/vedant-thunder/'],
-['YouTube','#ff0000','youtube','https://www.youtube.com/']];
+['Projects','','','folder:projects'],
+['Experience','','','folder:experience'],
+['Résumé','linear-gradient(#ffd426 0 25%,#d9d9de 25% 26.500%,#fff 26.500%)','<path stroke="#b9b9c0" stroke-width="1.500" d="M4 14.500h24M4 20h24M4 25.500h15"/>','resume'],
+['Achievements','linear-gradient(#34343a,#0b0b0d)','<path stroke="#ffc53d" d="M9 7H4.500c0 5 2 7.500 5.500 7.500M23 7h4.500c0 5-2 7.500-5.500 7.500"/><path fill="#ffc53d" stroke="none" d="M9 4h14v9a7 7 0 0 1-5.700 6.900V24H20a2 2 0 0 1 2 2v2H10v-2a2 2 0 0 1 2-2h2.700v-4.100A7 7 0 0 1 9 13z"/>','achievements'],
+['GitHub','var(--tile)','<g class="brand" transform="translate(3.04 3.04) scale(1.08)"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>','https://github.com/vedanttkhanna'],
+['LinkedIn','#0a66c2','<g class="brand" transform="translate(-3.20 -3.04) scale(1.6)"><path fill="#fff" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564z"/></g>','https://www.linkedin.com/in/vedanttkhannaa/'],
+['LeetCode','#fff','<g class="brand" transform="translate(-0.32 -0.32) scale(0.255)"><path fill="#b3b1b0" d="M117.555 76.558c0-3.957-3.008-7.178-6.72-7.178H57.159c-3.712 0-6.72 3.221-6.72 7.178c0 3.958 3.002 7.18 6.72 7.18h53.676c3.712.005 6.72-3.217 6.72-7.18"/><path fill="#e7a41f" d="m18.79 96.996l23.003 23.26c5.19 5.221 12.363 7.744 20.283 7.744s15.094-2.73 20.294-7.968l13.803-14.065c2.72-2.741 2.624-7.28-.208-10.133c-2.832-2.854-7.333-2.95-10.048-.208L71.645 109.53c-2.465 2.49-5.878 3.53-9.649 3.53s-7.179-1.04-9.653-3.53L29.419 86.26c-2.47-2.49-3.712-6.133-3.712-9.936s1.243-7.238 3.712-9.728l22.854-23.361c2.47-2.49 5.952-3.44 9.718-3.44s7.179 1.04 9.648 3.53l14.273 13.9c2.72 2.746 7.221 2.65 10.053-.203c2.832-2.859 2.928-7.398.208-10.14L82.37 32.825a26.64 26.64 0 0 0-12.758-7.094l-.18-.037l13.05-13.35c2.73-2.741 2.635-7.285-.197-10.139S74.945-.74 72.22 2.002L18.79 55.87c-5.19 5.237-7.905 12.464-7.905 20.454S13.6 91.77 18.79 96.996"/><path fill="#070706" d="M43.5 121.674a11.3 11.3 0 0 1-2.528-1.925c-7.078-7.11-14.187-14.187-21.249-21.318C9.115 87.721 7.445 72.1 15.531 59.39a32 32 0 0 1 4.475-5.355L71.33 2.605c3.333-3.34 7.99-3.478 11.088-.358c2.987 3.003 2.81 7.76-.416 11.019c-4.101 4.139-8.208 8.267-12.315 12.4c-.219.651-.747 1.067-1.2 1.531c-4.603 4.672-9.334 9.222-13.872 13.963c-.592.619-1.398.992-1.984 1.627c-7.59 7.59-15.27 15.094-22.753 22.784c-6.054 6.225-5.85 15.67.363 22.012c6.976 7.125 14.075 14.134 21.126 21.195c.357.357.725.704 1.088 1.056c2.496 1.616 2.528 6.667.976 8.912c-1.712 2.48-3.947 4-7.11 3.883c-1.061-.032-1.936-.458-2.821-.955"/></g>','https://leetcode.com/u/vedant-thunder/'],
+['YouTube','#fff','<g class="brand" transform="translate(-2.56 2.95) scale(0.145)"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></g>','https://www.youtube.com/']];
 const icons=APPS.map(([n,c,s,to])=>{
-  const inner=`<span class="ico" style="background:${c}"><svg class="art" data-art="${s}"></svg></span>`;
+  if(to.startsWith('folder:')){const k=to.slice(7);return `<button class="app" data-folder="${k}" aria-haspopup="dialog"><span class="ico pile">${FOLDERS[k].apps.map(a=>tile(a,'mini')).join('')}</span>${n}</button>`}
+  const inner=tile({bg:c,svg:s});
   return to.includes(':')?`<a class="app" href="${to}"${to.startsWith('http')?' target="_blank" rel="noopener"':''} aria-label="${n}" title="${n}">${inner}</a>`:`<button class="app" data-view="${to}">${inner}${n}</button>`});
 $('tR').content.querySelector('#apps').innerHTML=icons.slice(0,4).join('');$('tR').content.querySelector('#dock').innerHTML=icons.slice(4).join('');
+const PAGES=Object.values(FOLDERS).flatMap(f=>f.apps.map(a=>{const t=document.createElement('template');t.id=a.id;
+  t.innerHTML=`<div class="screen"><section class="view page" aria-label="${a.name}"><div class="bar"><h2>${a.name}</h2></div><div class="hero">${tile(a,'big')}<p>${a.about}</p></div><dl class="facts">${a.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${a.url?`<a class="made" href="${a.url}" target="_blank" rel="noopener">View code on GitHub</a>`:''}</section></div>`;
+  document.body.append(t);return a.id}));
 document.querySelectorAll('template').forEach(t=>t.content.querySelector('.bar')?.insertAdjacentHTML('beforeend','<button class="x" aria-label="Close app"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>'));
 
-document.querySelectorAll('template').forEach(t=>fillArt(t.content));
 
 /* Search lists every row of the other apps */
-{const all=[['projects','Project'],['achievements','Award'],['experience','Experience']].flatMap(([v,k])=>[...$(v).content.querySelectorAll('.row')].map(e=>{
-    const t=`${e.querySelector('h3').textContent}<span>${k}</span>`,words=e.textContent.toLowerCase().replace(/"/g,'')+' '+k.toLowerCase();
-    return e.href?`<a class="hit" data-words="${words}" href="${e.href}" target="_blank" rel="noopener">${t}</a>`:`<button class="hit" data-words="${words}" data-view="${v}">${t}</button>`}));
+{const hit=(name,kind,words,attrs)=>`<${attrs.startsWith('href')?'a':'button'} class="hit" data-words="${words.toLowerCase().replace(/"/g,'')} ${kind.toLowerCase()}" ${attrs}>${name}<span>${kind}</span></${attrs.startsWith('href')?'a':'button'}>`;
+  const pages=k=>FOLDERS[k].apps.map(a=>hit(a.name,FOLDERS[k].kind,[a.name,a.about,...a.facts.flat()].join(' '),`data-view="${a.id}"`));
+  const awards=[...$('achievements').content.querySelectorAll('.row')].map(e=>hit(e.querySelector('h3').textContent,'Award',e.textContent,`href="${e.href}" target="_blank" rel="noopener"`));
+  const all=[...pages('projects'),...awards,...pages('experience')];
   $('search').content.querySelector('.hits').innerHTML=all.join('')+'<button class="hit" data-words="résumé resume cv education skills contact" data-view="resume">Résumé<span>Document</span></button>'}
 
 /* Wallpaper: a loss landscape as black contour lines on white, one picture across both halves */
@@ -326,7 +301,7 @@ const wall=(()=>{const c=document.createElement('canvas'),k=1.5;c.width=1160*k;c
 
 function layer(t,cls){const d=document.createElement('div');d.className='layer '+cls;d.style.backgroundImage=wall;d.append(t.content.cloneNode(true));d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return d}
 $('R').style.backgroundImage=wall;{const c=document.createElement('canvas');c.id='descent';c.width=1080;c.height=1350;c.setAttribute('aria-hidden','true');$('R').append(c,$('tR').content.cloneNode(true))}
-const VIEWS=['home','projects','experience','resume','achievements','search'],lids={},sharp={},soft={};
+const VIEWS=['home',...PAGES,'resume','achievements','search'],lids={},sharp={},soft={};
 const mk=c=>{const e=document.createElement('div');e.className=c;return e};
 function liveBlur(id){return ['b1','b2','b3'].map(c=>{const l=layer($(id),c);l.inert=true;l.setAttribute('aria-hidden','true');return l})}
 for(const id of ['tR',...VIEWS]){sharp[id]=layer($(id),'');soft[id]=liveBlur(id)}
@@ -405,8 +380,8 @@ function drawField(deg){
   sizes.forEach((p,i)=>{field.fillStyle=`rgba(0,0,0,${.07+i*i*.0042})`;field.fill(p)});
 }
 
-let zoom=0,focus=false,wide=1,bar=70;                                // narrow screens: the open phone is shown whole (zoom 0) or closer on the unfolded half (zoom 1)
-const near=()=>narrow&&(view!=='home'||focus)?1:0;
+let zoom=0,focus=false,wide=1,bar=70;                                // narrow screens: the open phone is shown whole (zoom 0) or closer on one half
+const near=()=>!narrow?0:view!=='home'||focus?1:folder?-1:0;         // -1: closer on the home half, where a folder is open
 let scale=1,size=1,dip=0,narrow=false;                              // size: scale at rest; dip: how far it pulls back mid-fold
 const tilt={x:0,y:0};
 function pose(){$('device').style.transform=(tilt.x||tilt.y?`perspective(1700px) rotateX(${tilt.x.toFixed(3)}deg) rotateY(${tilt.y.toFixed(3)}deg) `:'')+`scale(${scale}) translateX(${-eye}px)`}
@@ -416,7 +391,7 @@ function draw(deg){
   if(deg>1&&!player)loadPlayer();
   const th=deg*Math.PI/180,q=ramp(deg,55,180);
   eye=W/2*(1-(1+zoom)*q);                                            // centres the whole device, or when zoomed the unfolded half
-  scale=(narrow?size+(wide-size)*q*(1-zoom):size)*(1-dip*Math.sin(th)**2);
+  scale=(narrow?size+(wide-size)*q*(1-Math.abs(zoom)):size)*(1-dip*Math.sin(th)**2);
   $('stage').classList.toggle('far',narrow&&zoom<.5);                                // the lid swings towards you, so step back to keep it in view
   pose();
   const flat=body.map(([u,v])=>proj(u,v,0));
@@ -440,6 +415,21 @@ function draw(deg){
   $('angle').value=Math.round(deg);$('angle').style.setProperty('--p',deg/1.8+'%');$('deg').value=Math.round(deg)+'°';
   $('toggle').textContent=target>90?'Close':'Open';
 }
+
+/* ---------- folders: open over the home screen, growing out of their icon ---------- */
+let folder=null;
+function openFolder(b,keyed){if(folder)return;const f=FOLDERS[b.dataset.folder],e=document.createElement('div'),home=$('R').querySelector('.home');
+  e.className='folder';e.setAttribute('role','dialog');e.setAttribute('aria-label',f.name);
+  e.innerHTML=`<div class="cam"></div><h2>${f.name}</h2><div class="panel">${f.apps.map(a=>`<button class="app" data-view="${a.id}">${tile(a)}${a.label}</button>`).join('')}</div>`;
+  $('R').append(e);folder={el:e,from:b};home.inert=true;$('R').classList.add('infolder');
+  const p=e.lastChild,i=b.firstElementChild.getBoundingClientRect(),q=p.getBoundingClientRect();
+  p.style.transformOrigin=`${(i.x+i.width/2-q.x)/scale}px ${(i.y+i.height/2-q.y)/scale}px`;
+  if(!reduce.matches){p.animate([{transform:'scale(.2)',opacity:.2},{opacity:1,offset:.4},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'});e.querySelector('h2').animate([{opacity:0},{opacity:1}],{duration:380})}
+  if(keyed)p.querySelector('.app').focus();wake()}
+function closeFolder(keyed){if(!folder)return;const {el,from}=folder;folder=null;$('R').querySelector('.home').inert=false;$('R').classList.remove('infolder');el.inert=true;
+  if(reduce.matches)el.remove();else el.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished.then(()=>el.remove()),el.lastChild.animate([{transform:'none'},{transform:'scale(.2)'}],{duration:220,easing:'ease-in'});
+  if(keyed)from.focus();wake()}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeFolder(true)});
 
 /* ---------- lock screen ---------- */
 let locked=true,settling=true;                                       // settling: ignore scrolling until the unlock has played
@@ -476,17 +466,20 @@ addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;if(settling
   clearTimeout(rest);rest=setTimeout(()=>{if(target>155&&target<180)play(180);else if(target>0&&target<25)play(0)},220)},{passive:true});   // nearly flat or nearly shut: finish the job
 $('angle').oninput=e=>go(+e.target.value);
 $('lock').onclick=()=>{if(!dragged)openUp()};
-$('toggle').onclick=()=>{if(locked){unlock();setTimeout(()=>play(180),380)}else play(target>90?0:180)};
+$('toggle').onclick=()=>{if(locked){unlock();setTimeout(()=>play(180),380)}else{if(target>90)closeFolder();play(target>90?0:180)}};
 $('stage').addEventListener('click',e=>{
   if(dragged&&e.detail){e.preventDefault();return}                   // detail is 0 for keyboard clicks, which are never drags
   const app=e.target.closest('[data-view]'),mail=e.target.closest('.event')?.querySelector('.mail');
   if(mail)navigator.clipboard?.writeText('khannavedant8@gmail.com').then(()=>{   // not everyone has a mail app set up, so the address is copied too
     mail.textContent='Email copied';clearTimeout(mail.back);mail.back=setTimeout(()=>mail.textContent='khannavedant8@gmail.com',1800)},()=>{});
+  const pile=e.target.closest('[data-folder]');
   if(app){target=180;setView(app.dataset.view);play(180)}
-  else if($('R').contains(e.target)&&!e.target.closest('a,button,.card')&&!reduce.matches){   // tap the wallpaper to start a descent there
+  else if(pile)openFolder(pile,!e.detail);
+  else if(folder&&$('R').contains(e.target)&&!e.target.closest('.panel'))closeFolder();
+  else if($('R').contains(e.target)&&!folder&&!e.target.closest('a,button,.card')&&!reduce.matches){   // tap the wallpaper to start a descent there
     const b=$('R').getBoundingClientRect();drop((e.clientX-b.left)/b.width*720,(e.clientY-b.top)/b.height*900);born=3.4}
   else if(e.target.closest('.x'))setView('home');
-  else if(narrow&&e.target.closest('.music')){focus=!focus;wake()}     // tap the album to move closer to the player, or back
+  else if(narrow&&e.target.closest('.music')){e.preventDefault();focus=!focus;wake()}     // tap the album to move closer to the player, or back
 });
 $('inner').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),L=sharp.search;let n=0;
   L.querySelectorAll('.hit').forEach(h=>n+=!(h.hidden=!h.dataset.words.includes(q)));L.querySelector('.none').hidden=n>0});
@@ -517,16 +510,16 @@ function descend(dt){
     for(let q=Math.max(1,n-170);q<n;q+=5){sky.globalAlpha=a*.85*(1-(n-q)/170);sky.beginPath();sky.moveTo(...p[q-1]);for(let z=q;z<Math.min(n,q+5);z++)sky.lineTo(...p[z]);sky.stroke()}
     sky.globalAlpha=a*.28;sky.fillStyle='#000';sky.beginPath();sky.arc(b.x,b.y,13,0,7);sky.fill();
     sky.globalAlpha=a;sky.beginPath();sky.arc(b.x,b.y,5.5,0,7);sky.fill();
-    if(i===runs.length-1){sky.fillStyle='#000';sky.font='600 15px -apple-system,system-ui,sans-serif';const edge=b.x>470;sky.textAlign=edge?'center':'left';sky.fillText('loss '+Math.max(0,at(b.x,b.y)).toFixed(2),edge?Math.max(526,Math.min(b.x,538)):b.x+18,b.y+(edge?30:5))}
+    if(i===runs.length-1&&!folder){sky.fillStyle='#000';sky.font='600 15px -apple-system,system-ui,sans-serif';const edge=b.x>470;sky.textAlign=edge?'center':'left';sky.fillText('loss '+Math.max(0,at(b.x,b.y)).toFixed(2),edge?Math.max(526,Math.min(b.x,538)):b.x+18,b.y+(edge?30:5))}
   }
   sky.globalAlpha=1}
-let beat=0,odd=false,artAt=0;
+let beat=0,odd=false;
 function live(now){
   const dt=Math.min(.05,(now-beat)/1000);beat=now;time+=dt;
   ptr.on+=(ptr.want-ptr.on)*(1-Math.exp(-dt*5));
   const k=1-Math.exp(-dt*6),amt=ptr.on*(grab||tween?0:1),gx=(ptr.x/innerWidth-.5)*2,gy=(ptr.y/innerHeight-.5)*2;
   tilt.x+=(-gy*4*amt-tilt.x)*k;tilt.y+=(gx*6*amt-tilt.y)*k;if(Math.abs(tilt.x)+Math.abs(tilt.y)<.01)tilt.x=tilt.y=0;
-  pose();if(odd=!odd)drawField(cur);else runArt(time-artAt),artAt=time;descend(dt);
+  pose();if(odd=!odd)drawField(cur);descend(dt);
   requestAnimationFrame(live)}
 if(matchMedia('(hover:hover)').matches){
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(ptr.on<.02){ptr.x=e.clientX;ptr.y=e.clientY}ptr.x=e.clientX;ptr.y=e.clientY;ptr.want=1});
