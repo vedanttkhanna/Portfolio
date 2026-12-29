@@ -31,7 +31,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #R .app{transition:transform .65s cubic-bezier(.2,1.45,.4,1),opacity .3s}
 .locked #R .app{transform:translateY(70px) scale(.4);opacity:0}
 #R .app:nth-child(2){transition-delay:.05s}#R .app:nth-child(3){transition-delay:.1s}#R .app:nth-child(4){transition-delay:.15s}
-#descent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #day{font-size:23px;font-weight:600;margin-top:10px}
 #time{font-size:132px;font-weight:600;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
@@ -41,8 +40,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .note time{margin-left:auto}
 .note .text{display:block;padding:11px 18px 15px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
 .note b{display:block;font-weight:600}
-.hint{font-size:16px;font-weight:500;margin:22px 0 12px}
-.grip{width:140px;height:5px;border-radius:3px;background:#000}
+.hint{color:#fff;font-size:16px;font-weight:500;margin:22px 0 12px}
+.grip{width:140px;height:5px;border-radius:3px;background:#fff}
 @media (prefers-reduced-motion:reduce){#lock,#lock .screen,#R .home,#R .app{transition-duration:0s!important;transition-delay:0s!important}}
 #base{clip-path:inset(140px 140px 140px 140px round 0 44px 44px 0)}
 .layer{position:absolute;inset:0;background-size:1160px 900px}
@@ -70,23 +69,25 @@ a{color:inherit;text-decoration:none}
 .cam{position:absolute;left:373px;top:27px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2b3550 0 9%,#10131c 22%,#07080b 48%,#000 52%)}
 .home{position:absolute;inset:22px 12px 18px 20px;display:grid;grid-template:1fr auto auto/322px 1fr;gap:16px 14px}
 .home>.apps,.foot-row{grid-column:1/-1}
-.foot-row{display:flex;align-items:center;gap:12px}
+.foot-row{padding-right:10px;display:flex;align-items:center;gap:12px}
 .main{display:flex;flex-direction:column;min-height:0}
-.card{margin:0 -4px;background:#fff;color:#000;box-shadow:var(--edge);border-radius:40px;padding:26px 20px 20px}
+.card,.about{color:#000;box-shadow:0 5px 16px #0b2a3640;border-radius:34px;       /* like the Apple Notes widget: yellow strip, perforated line, white page */
+  background:radial-gradient(circle,#c4c4ca 1.2px,#0000 1.6px) 0 43px/6px 6px repeat-x,linear-gradient(#ffdb54,#f7c630 38px,#e3b120 39px) 0 0/100% 39px no-repeat,#fff}
+.card{margin:0 -4px;padding:62px 20px 20px}
 .name{white-space:nowrap;font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.03em;padding:0 8px}
-.lead{text-wrap:balance;font-size:17.5px;line-height:1.32;letter-spacing:-.01em;margin-top:9px;padding:0 8px}
+.lead{color:var(--soft);text-wrap:balance;font-size:17.5px;line-height:1.32;letter-spacing:-.01em;margin-top:9px;padding:0 8px}
 .event{display:flex;align-items:center;gap:12px;margin-top:22px;background:#f2f2f4;color:var(--soft);border-radius:16px;padding:10px 14px;font-size:16px;line-height:1.3}
 .event svg{flex:none;width:40px;height:40px;padding:8px;border-radius:11px;background:#000;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .event b{display:block;color:#000;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .made{display:block;width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:24px;height:48px;font-size:17px;font-weight:600}
 .event:active,.made:active{opacity:.6}
 .apps{display:grid;grid-template-columns:repeat(4,72px);justify-content:space-between;justify-items:center;padding:0 10px}
-.app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:15px;font-weight:500;letter-spacing:-.025em;color:#000;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;padding:0;white-space:nowrap}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:15px;font-weight:500;letter-spacing:-.025em;color:#fff;text-shadow:0 1px 3px #0b2a3699;padding:0;white-space:nowrap}
 .rail{display:flex;flex-direction:column;align-items:center;color:#fff}
 .clock{margin-top:51px;font-size:17px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums;color:#000}
 .ring{width:42px;height:42px;margin-top:5px;fill:none;stroke:#000;stroke-width:3.4;stroke-linecap:round}
-.dock{flex:1;display:flex;justify-content:space-between;padding:10px 20px;border-radius:28px;background:#fff;box-shadow:var(--edge)}
-.find{flex:none;width:72px;height:72px;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;box-shadow:var(--edge)}
+.dock{flex:1;display:flex;justify-content:space-between;padding:10px 5px 10px 20px;}
+.find{flex:none;width:72px;height:72px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff}
 .find svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .ico{width:66px;height:66px;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px #0000001f;transition:filter .15s}
 .app:active .ico,.find:active{filter:brightness(.75)}
@@ -95,16 +96,18 @@ a{color:inherit;text-decoration:none}
 .ico .brand{stroke:none}
 .dock .ico{width:52px;height:52px;border-radius:13px}
 .ico{overflow:hidden}
-.pile{background:#dfdfe4;grid-template-columns:repeat(3,16px);grid-auto-rows:16px;gap:4px;place-content:start center;padding-top:6px;box-shadow:none}
-.mini{width:16px;height:16px;border-radius:4.500px;box-shadow:none}
+.pile,.panel{-webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);backdrop-filter:blur(9px) saturate(1.7) brightness(1.08)}
+.pile{background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 42%,rgba(255,255,255,.1) 62%,rgba(255,255,255,.34));grid-template-columns:repeat(3,16px);grid-auto-rows:16px;gap:4px;place-content:start center;padding-top:6px;box-shadow:inset 1.2px 1.2px 1px rgba(255,255,255,.95),inset -1.2px -1.2px 1px rgba(255,255,255,.6),inset 0 0 9px rgba(255,255,255,.35),0 4px 12px rgba(11,42,54,.28)}
+.mini{width:16px;height:16px;border-radius:4.500px;box-shadow:inset .5px .5px .5px rgba(255,255,255,.55)}
 .ico .mini svg{width:12px;height:12px}
-#R .home{filter:blur(0);transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1),filter .3s}
+#R .home{transition:opacity .35s .1s,transform .45s .05s cubic-bezier(.2,.8,.2,1),filter .3s}
 #R.infolder .home{filter:blur(14px);opacity:.45}
-.folder{position:absolute;inset:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.35)}
+.folder{position:absolute;inset:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.2)}
 .folder h2{font-size:34px;font-weight:600;letter-spacing:-.02em}
-.panel{width:364px;min-height:300px;padding:30px 14px;border-radius:46px;background:rgba(226,226,232,.92);display:grid;grid-template-columns:repeat(3,112px);justify-content:center;align-content:start;row-gap:26px}
-#R .panel .app{transition:none;text-shadow:none}
+.panel{width:364px;min-height:300px;padding:30px 14px;border-radius:46px;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.3) 40%,rgba(255,255,255,.26) 65%,rgba(255,255,255,.48));box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.95),inset -1.5px -1.5px 1px rgba(255,255,255,.65),inset 0 0 22px rgba(255,255,255,.4),0 14px 36px rgba(11,42,54,.25);display:grid;grid-template-columns:repeat(3,112px);justify-content:center;align-content:start;row-gap:26px}
+#R .panel .app{transition:none;color:#000;text-shadow:none}
 .panel .ico{width:74px;height:74px;border-radius:18px}
+.panel .ico,.big{box-shadow:inset 1.2px 1.2px 1px rgba(255,255,255,.6),inset -1px -1px 1px rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.22)}
 .panel .ico svg{width:48px;height:48px}
 
 /* One page per project or role */
@@ -128,10 +131,16 @@ a{color:inherit;text-decoration:none}
 .hit span{color:var(--soft);font-size:15px}
 .none{text-align:center;color:var(--soft);padding:14px}
 
-/* Unfolded half: the Spotify player, or an app drawn as an inset grouped list */
-.music{height:100%;padding:16px;border-radius:26px;background:#fff;box-shadow:var(--edge);display:flex;flex-direction:column;justify-content:space-between}
-.music img{display:block;width:360px;height:360px;border-radius:12px;box-shadow:0 10px 26px #0004}
-.player{height:152px}
+/* Unfolded half: about me and the Spotify player, or an app drawn as an inset grouped list */
+.music{height:100%;display:flex;flex-direction:column;gap:16px}
+.about{flex:1;padding:62px 28px 22px;display:flex;flex-direction:column;gap:12px;font-size:19.5px;line-height:1.4;letter-spacing:-.01em}
+.about h2{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.03em}
+.about dl{flex:1;margin:0;display:flex;flex-direction:column;justify-content:space-between;font-size:16.5px;line-height:1.3}
+.about dl div{display:flex}
+.about dt{width:94px;flex:none;color:var(--soft)}
+.about dd{margin:0;font-weight:500;white-space:nowrap}
+.about a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.player{height:80px;flex:none}
 .far .player{pointer-events:none}      /* too small to use from afar: a tap moves closer first */
 @media (max-height:479px) and (orientation:landscape){#ctl{display:none!important}}
 .player iframe{display:block;width:100%;height:100%;border:0}
@@ -211,7 +220,8 @@ a.row:hover{background:#f5f5f7}
     <div class="foot-row"><nav class="dock" id="dock" aria-label="Profiles"></nav><button class="find" data-view="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></div>
   </div></div></template>
 
-<template id="home"><div class="screen"><div class="music"><a href="https://open.spotify.com/track/1hwJKpe0BPUsq6UUrwBWTw" target="_blank" rel="noopener"><img src="https://i.scdn.co/image/ab67616d0000b27397e3ca5aecb464f021c601d5" alt="Boulevard of Broken Dreams by Green Day, cover art. Open in Spotify"></a><div class="player"></div></div></div></template>
+<template id="home"><div class="screen"><div class="music"><section class="about"><h2>A bit about me</h2>
+<dl><div><dt>Role</dt><dd>Engineering Physics Student</dd></div><div><dt>University</dt><dd>Delhi Technological University</dd></div><div><dt>Education</dt><dd>B.Tech, 2025–2029</dd></div><div><dt>CGPA</dt><dd>8.3 / 10</dd></div><div><dt>Research</dt><dd>Explainable AI, DTU</dd></div><div><dt>Focus</dt><dd>LLMs, Speech, Computer Vision</dd></div><div><dt>Languages</dt><dd>Python, C++, C</dd></div><div><dt>Projects</dt><dd>4</dd></div><div><dt>Location</dt><dd>New Delhi, India</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/vedanttkhanna" target="_blank" rel="noopener">vedanttkhanna</a></dd></div></dl></section><div class="player"></div></div></div></template>
 
 <template id="search"><div class="screen"><section class="view" aria-label="Search"><div class="bar"><h2>Search</h2></div><input class="query" type="text" placeholder="Projects, awards, roles" aria-label="Search this phone"><div class="hits"></div><p class="none" hidden>No results</p></section></div></template>
 
@@ -237,27 +247,27 @@ const solid=d=>`<path class="solid" d="${d}"/>`,disc=(x,y,r)=>`<circle class="so
 // Each folder holds apps: id, label, full name, one line, colour, symbol, facts from the résumé, and a link when there is code to show.
 const FOLDERS={
 projects:{name:'Projects',kind:'Project',apps:[
- {id:'soundwave',label:'Soundwave',name:'Soundwave',about:'Separates overlapping voices and counts how many people are talking.',bg:'#000',
+ {id:'soundwave',label:'Soundwave',name:'Soundwave',about:'Separates overlapping voices and counts how many people are talking.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
   svg:'<path stroke-width="3" d="M6 13v6M11 8v16M16 4.500v23M21 10v12M26 13.500v5"/>',
   facts:[['Speakers','1 to 4, without being told how many'],['Model','SepReformer and SepTDA, in PyTorch'],['Live app','Play back each speaker separately']],url:'https://github.com/vedanttkhanna/Speech_Separation_Soundwave'},
- {id:'twin',label:'Karpathy Twin',name:'Karpathy Digital Twin',about:'A RAG persona over 19 sources that adjusts how deeply it explains.',bg:'#000',
-  svg:disc(16,10.5,5.5)+solid('M5 27.500c0-6 4.500-9.500 11-9.500s11 3.500 11 9.500z'),
+ {id:'twin',label:'Karpathy Twin',name:'Karpathy Digital Twin',about:'A RAG persona over 19 sources that adjusts how deeply it explains.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:'<path stroke-width="2.200" d="M16 9V5"/>'+disc(16,4.5,2.2)+solid('M10 9h12a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z')+'<path stroke-width="2.600" d="M3 15.500v4M29 15.500v4"/><g fill="#000" stroke="none"><circle cx="12" cy="16" r="2.100"/><circle cx="20" cy="16" r="2.100"/></g><path stroke="#000" stroke-width="1.900" d="M12.500 21.300h7"/>',
   facts:[['Knowledge','2,100 chunks from 19 sources'],['Search','Hybrid RAG: BM25 and semantic'],['Graph','28 nodes and 70 edges']],url:'https://github.com/vedanttkhanna/Karpathy_Twin'},
- {id:'crowdsafe',label:'CrowdSafe',name:'CrowdSafe',about:'Tracks people on video and flags unusual or risky movement.',bg:'#000',
-  svg:'<path stroke-width="2.600" d="M4 10V7a3 3 0 0 1 3-3h3M22 4h3a3 3 0 0 1 3 3v3M28 22v3a3 3 0 0 1-3 3h-3M10 28H7a3 3 0 0 1-3-3v-3"/>'+disc(16,16,5),
+ {id:'crowdsafe',label:'CrowdSafe',name:'CrowdSafe',about:'Tracks people on video and flags unusual or risky movement.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:disc(6.8,11.5,3.3)+disc(25.2,11.5,3.3)+solid('M1.500 24c0-4.600 2-7.300 5.300-7.300 1.200 0 2.200.3 3 .9C8 19.200 7.200 21.400 7.200 24zM30.500 24c0-4.600-2-7.300-5.300-7.300-1.200 0-2.200.3-3 .9 1.800 1.600 2.600 3.800 2.600 6.400z')+disc(16,9.5,4.4)+solid('M9 26.500c0-6.200 2.600-9.800 7-9.800s7 3.600 7 9.800z'),
   facts:[['Tracking','20+ people with 140 ms latency'],['Vision','YOLOv8, DeepSORT, LSTM autoencoder'],['Forecast','7 LSTM models, trained on ETH/UCY']],url:'https://github.com/vedanttkhanna/CROWDSAFE_app'},
- {id:'aasha',label:'AASHA',name:'AASHA',about:'An offline health assistant for rural care, in spoken English and Hindi.',bg:'#000',
-  svg:solid('M16 28C8.300 22.300 3.500 17.700 3.500 12.100 3.500 8.200 6.400 5.500 9.900 5.500c2.500 0 4.700 1.300 6.100 3.500 1.400-2.200 3.600-3.500 6.100-3.500 3.500 0 6.400 2.700 6.400 6.600C28.500 17.700 23.700 22.300 16 28z'),
+ {id:'aasha',label:'AASHA',name:'AASHA',about:'An offline health assistant for rural care, in spoken English and Hindi.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:solid('M16 28C8.300 22.300 3.500 17.700 3.500 12.100 3.500 8.200 6.400 5.500 9.900 5.500c2.500 0 4.700 1.300 6.100 3.500 1.400-2.200 3.600-3.500 6.100-3.500 3.500 0 6.400 2.700 6.400 6.600C28.500 17.700 23.700 22.300 16 28z')+'<path stroke="#000" stroke-width="3" d="M16 11v9M11.500 15.500h9"/>',
   facts:[['Voice','English and Hindi, with an offline LLM'],['Reading','Printed text, about 85–90% accurate'],['Checks','Breathing risk, skin and anaemia']],url:'https://github.com/Sarthakcodes007/Curebay'}]},
 experience:{name:'Experience',kind:'Experience',apps:[
- {id:'intern',label:'AI/ML Intern',name:'AI/ML Research Intern',about:'Benchmarked CNN and vision transformer models on COVID-19 chest X-rays, then explained them with Grad-CAM and LIME.',bg:'#000',
-  svg:'<path stroke-width="2.200" d="M16 4.500v8.500M16 13l-3 3M16 13l3 3"/>'+solid('M12.300 9.500C8.500 9.700 4.700 16.500 4.300 23.300c-.2 3.300 1.900 4.300 4.800 3.300 3.200-1.100 4.700-2 4.700-5V11c0-1-.6-1.500-1.500-1.500zM19.700 9.500c3.800.2 7.600 7 8 13.800.2 3.300-1.900 4.300-4.800 3.300-3.200-1.100-4.700-2-4.700-5V11c0-1 .6-1.500 1.500-1.500z'),
+ {id:'intern',label:'AI/ML Intern',name:'AI/ML Research Intern',about:'Benchmarked CNN and vision transformer models on COVID-19 chest X-rays, then explained them with Grad-CAM and LIME.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:'<path stroke-width="2" d="M11 6V2.500M16 6V2.500M21 6V2.500M11 29.500V26M16 29.500V26M21 29.500V26M6 11H2.500M6 16H2.500M6 21H2.500M29.500 11H26M29.500 16H26M29.500 21H26"/>'+solid('M9 5.500h14A3.500 3.500 0 0 1 26.500 9v14a3.500 3.500 0 0 1-3.500 3.500H9A3.500 3.500 0 0 1 5.500 23V9A3.500 3.500 0 0 1 9 5.500z')+'<path stroke="#000" stroke-width="2.300" d="M9.500 21l3.700-10 3.700 10M10.800 17.800h4.800M21.500 11v10"/>',
   facts:[['Where','Delhi Technological University'],['When','June to August 2026'],['Led by','Prof. Dr. Dinesh Kumar Vishwakarma'],['Models','EfficientNet and DeiT']]},
- {id:'aims',label:'AIMS DTU',name:'Co-head, AIMS DTU',about:'Contributed to research and peer learning in DTU’s AI and machine learning society.',bg:'#000',
-  svg:'<path stroke-width="2.400" d="M16 8L7.500 23h17z"/>'+disc(16,8,4)+disc(7.5,23,4)+disc(24.5,23,4),
+ {id:'aims',label:'AIMS DTU',name:'Co-head, AIMS DTU',about:'Contributed to research and peer learning in DTU’s AI and machine learning society.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:solid('M16 5.500L1.500 12.500 16 19.500l14.500-7z')+solid('M7.500 17.400v5.200c0 2 3.800 4 8.500 4s8.500-2 8.500-4v-5.200L16 21.500z')+'<path stroke-width="2" d="M28.500 13.500v8"/>',
   facts:[['Role','Co-head'],['When','September 2025 to October 2026']]},
- {id:'auv',label:'AUV DTU',name:'Member, AUV DTU',about:'Built computer vision pipelines that help an autonomous underwater vehicle navigate.',bg:'#000',
-  svg:solid('M11.500 12V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4h4.500a6 6 0 0 1 0 12H10a6 6 0 0 1 0-12z')+'<circle cx="21.500" cy="18" r="2.300" fill="#000" stroke="none"/>',
+ {id:'auv',label:'AUV DTU',name:'Member, AUV DTU',about:'Built computer vision pipelines that help an autonomous underwater vehicle navigate.',bg:'linear-gradient(150deg,#4a4a51,#141417 46%,#050506 70%,#26262b)',
+  svg:'<path stroke-width="2.400" d="M14 9V4.500h4.500"/>'+solid('M10.500 12.500V10a1.500 1.500 0 0 1 1.500-1.500h5a1.500 1.500 0 0 1 1.500 1.500v2.500H22a5.800 5.800 0 0 1 0 11.600H11c-2 0-3.700-1-4.800-2.600L3 24V12.600l3.200 2.500c1.100-1.600 2.800-2.600 4.300-2.600z')+'<g fill="#000" stroke="none"><circle cx="11.500" cy="18.300" r="1.700"/><circle cx="16.700" cy="18.300" r="1.700"/><circle cx="21.900" cy="18.300" r="1.700"/></g><path stroke-width="1.800" d="M4 28.300c2-1.400 4-1.400 6 0s4 1.400 6 0 4-1.400 6 0 4 1.400 6 0"/>',
   facts:[['Role','Member'],['When','September 2025 to November 2026']]}]}};
 const tile=(a,cls)=>`<span class="ico ${cls||''}" style="background:${a.bg}"><svg viewBox="0 0 32 32" aria-hidden="true">${a.svg}</svg></span>`;
 // name, colour, drawing (see ART), then a folder, a view that unfolds or a link that opens
@@ -268,8 +278,8 @@ const APPS=[
 ['Achievements','linear-gradient(#34343a,#0b0b0d)','<path stroke="#ffc53d" d="M9 7H4.500c0 5 2 7.500 5.500 7.500M23 7h4.500c0 5-2 7.500-5.500 7.500"/><path fill="#ffc53d" stroke="none" d="M9 4h14v9a7 7 0 0 1-5.700 6.900V24H20a2 2 0 0 1 2 2v2H10v-2a2 2 0 0 1 2-2h2.700v-4.100A7 7 0 0 1 9 13z"/>','achievements'],
 ['GitHub','var(--tile)','<g class="brand" transform="translate(3.04 3.04) scale(1.08)"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>','https://github.com/vedanttkhanna'],
 ['LinkedIn','#0a66c2','<g class="brand" transform="translate(-3.20 -3.04) scale(1.6)"><path fill="#fff" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564z"/></g>','https://www.linkedin.com/in/vedanttkhannaa/'],
-['LeetCode','#fff','<g class="brand" transform="translate(-0.32 -0.32) scale(0.255)"><path fill="#b3b1b0" d="M117.555 76.558c0-3.957-3.008-7.178-6.72-7.178H57.159c-3.712 0-6.72 3.221-6.72 7.178c0 3.958 3.002 7.18 6.72 7.18h53.676c3.712.005 6.72-3.217 6.72-7.18"/><path fill="#e7a41f" d="m18.79 96.996l23.003 23.26c5.19 5.221 12.363 7.744 20.283 7.744s15.094-2.73 20.294-7.968l13.803-14.065c2.72-2.741 2.624-7.28-.208-10.133c-2.832-2.854-7.333-2.95-10.048-.208L71.645 109.53c-2.465 2.49-5.878 3.53-9.649 3.53s-7.179-1.04-9.653-3.53L29.419 86.26c-2.47-2.49-3.712-6.133-3.712-9.936s1.243-7.238 3.712-9.728l22.854-23.361c2.47-2.49 5.952-3.44 9.718-3.44s7.179 1.04 9.648 3.53l14.273 13.9c2.72 2.746 7.221 2.65 10.053-.203c2.832-2.859 2.928-7.398.208-10.14L82.37 32.825a26.64 26.64 0 0 0-12.758-7.094l-.18-.037l13.05-13.35c2.73-2.741 2.635-7.285-.197-10.139S74.945-.74 72.22 2.002L18.79 55.87c-5.19 5.237-7.905 12.464-7.905 20.454S13.6 91.77 18.79 96.996"/><path fill="#070706" d="M43.5 121.674a11.3 11.3 0 0 1-2.528-1.925c-7.078-7.11-14.187-14.187-21.249-21.318C9.115 87.721 7.445 72.1 15.531 59.39a32 32 0 0 1 4.475-5.355L71.33 2.605c3.333-3.34 7.99-3.478 11.088-.358c2.987 3.003 2.81 7.76-.416 11.019c-4.101 4.139-8.208 8.267-12.315 12.4c-.219.651-.747 1.067-1.2 1.531c-4.603 4.672-9.334 9.222-13.872 13.963c-.592.619-1.398.992-1.984 1.627c-7.59 7.59-15.27 15.094-22.753 22.784c-6.054 6.225-5.85 15.67.363 22.012c6.976 7.125 14.075 14.134 21.126 21.195c.357.357.725.704 1.088 1.056c2.496 1.616 2.528 6.667.976 8.912c-1.712 2.48-3.947 4-7.11 3.883c-1.061-.032-1.936-.458-2.821-.955"/></g>','https://leetcode.com/u/vedant-thunder/'],
-['YouTube','#fff','<g class="brand" transform="translate(-2.56 2.95) scale(0.145)"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></g>','https://www.youtube.com/']];
+['LeetCode','#1a1a1a','<g class="brand" transform="translate(-0.32 -0.32) scale(0.255)"><path fill="#b3b1b0" d="M117.555 76.558c0-3.957-3.008-7.178-6.72-7.178H57.159c-3.712 0-6.72 3.221-6.72 7.178c0 3.958 3.002 7.18 6.72 7.18h53.676c3.712.005 6.72-3.217 6.72-7.18"/><path fill="#e7a41f" d="m18.79 96.996l23.003 23.26c5.19 5.221 12.363 7.744 20.283 7.744s15.094-2.73 20.294-7.968l13.803-14.065c2.72-2.741 2.624-7.28-.208-10.133c-2.832-2.854-7.333-2.95-10.048-.208L71.645 109.53c-2.465 2.49-5.878 3.53-9.649 3.53s-7.179-1.04-9.653-3.53L29.419 86.26c-2.47-2.49-3.712-6.133-3.712-9.936s1.243-7.238 3.712-9.728l22.854-23.361c2.47-2.49 5.952-3.44 9.718-3.44s7.179 1.04 9.648 3.53l14.273 13.9c2.72 2.746 7.221 2.65 10.053-.203c2.832-2.859 2.928-7.398.208-10.14L82.37 32.825a26.64 26.64 0 0 0-12.758-7.094l-.18-.037l13.05-13.35c2.73-2.741 2.635-7.285-.197-10.139S74.945-.74 72.22 2.002L18.79 55.87c-5.19 5.237-7.905 12.464-7.905 20.454S13.6 91.77 18.79 96.996"/><path fill="#fff" d="M43.5 121.674a11.3 11.3 0 0 1-2.528-1.925c-7.078-7.11-14.187-14.187-21.249-21.318C9.115 87.721 7.445 72.1 15.531 59.39a32 32 0 0 1 4.475-5.355L71.33 2.605c3.333-3.34 7.99-3.478 11.088-.358c2.987 3.003 2.81 7.76-.416 11.019c-4.101 4.139-8.208 8.267-12.315 12.4c-.219.651-.747 1.067-1.2 1.531c-4.603 4.672-9.334 9.222-13.872 13.963c-.592.619-1.398.992-1.984 1.627c-7.59 7.59-15.27 15.094-22.753 22.784c-6.054 6.225-5.85 15.67.363 22.012c6.976 7.125 14.075 14.134 21.126 21.195c.357.357.725.704 1.088 1.056c2.496 1.616 2.528 6.667.976 8.912c-1.712 2.48-3.947 4-7.11 3.883c-1.061-.032-1.936-.458-2.821-.955"/></g>','https://leetcode.com/u/vedant-thunder/'],
+['YouTube','#f00','<path class="solid" d="M10.500 8.200c0-1.300 1.400-2.100 2.500-1.400l12 7.800c1 .7 1 2.100 0 2.800l-12 7.800c-1.100.7-2.500-.1-2.500-1.400z"/>','https://www.youtube.com/']];
 const icons=APPS.map(([n,c,s,to])=>{
   if(to.startsWith('folder:')){const k=to.slice(7);return `<button class="app" data-folder="${k}" aria-haspopup="dialog"><span class="ico pile">${FOLDERS[k].apps.map(a=>tile(a,'mini')).join('')}</span>${n}</button>`}
   const inner=tile({bg:c,svg:s});
@@ -288,19 +298,19 @@ document.querySelectorAll('template').forEach(t=>t.content.querySelector('.bar')
   const all=[...pages('projects'),...awards,...pages('experience')];
   $('search').content.querySelector('.hits').innerHTML=all.join('')+'<button class="hit" data-words="résumé resume cv education skills contact" data-view="resume">Résumé<span>Document</span></button>'}
 
-/* Wallpaper: a loss landscape as black contour lines on white, one picture across both halves */
-const loss=(u,v)=>{const g=(a,b,s,t)=>Math.exp(-((u-a)**2/s+(v-b)**2/t));     // a ridge top right, and one minimum in the open part of the home screen
-  return .30+.20/(1+Math.exp(-(u-.36)*16))+.42*g(.88,.12,.06,.10)-.14*g(.25,.62,.03,.1)+.1*g(.1,.12,.03,.06)-.40*g(.69,.594,.05,.11)-.10*g(.69,.594,.006,.010)+.022*Math.sin(u*9+v*5)};
+/* Wallpaper: a loss landscape as filled contour bands, one picture across both halves */
+const loss=(u,v)=>{const g=(a,b,s,t)=>Math.exp(-((u-a)**2/s+(v-b)**2/t));
+    return .15+.27/(1+Math.exp(-(u-.52)*22))+.5*g(.86,.12,.07,.12)-.16*g(.3,.66,.06,.1)+.1*g(.1,.12,.03,.06)-.3*g(.76,.9,.05,.07)+.045*Math.sin(u*9+v*5)};
 let wallCanvas;
 const wall=(()=>{const c=document.createElement('canvas'),k=1.5;c.width=1160*k;c.height=900*k;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height);
-  const L=c.width,N=20,Q=new Float32Array(L*c.height);for(let j=0,p=0;j<c.height;j++)for(let i=0;i<L;i++,p++)Q[p]=loss(i/L,j/c.height)*N;
-  for(let p=0;p<Q.length;p++){                                       // distance to the nearest level, in pixels; every fourth line is heavier
-    const q=Q[p],n=Math.round(q),e=Math.hypot(q-(Q[p+1]??q),q-(Q[p+L]??q))+1e-5,big=n%4===0,a=Math.max(0,Math.min(1,(big?1.7:1.2)-Math.abs(q-n)/e))*(big?.62:.26);
-    im.data[p*4]=im.data[p*4+1]=im.data[p*4+2]=255*(1-a);im.data[p*4+3]=255}
+  const pal=['#17455c','#1f6574','#35868a','#62a79b','#97c4a9','#c6dbb4','#ecdfa6','#f5c87f','#f0a765'].map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+  for(let j=0,p=0;j<c.height;j++)for(let i=0;i<c.width;i++,p+=4){
+    const q=Math.max(0,Math.min(8.99,loss(i/c.width,j/c.height)*9)),n=q|0,a=Math.min(1,(q-n)*14),A=pal[Math.max(0,n-1)],B=pal[n];
+    for(let z=0;z<3;z++)im.data[p+z]=A[z]+(B[z]-A[z])*a; im.data[p+3]=255}
   x.putImageData(im,0,0);wallCanvas=c;return `url(${c.toDataURL('image/png')})`})();
 
 function layer(t,cls){const d=document.createElement('div');d.className='layer '+cls;d.style.backgroundImage=wall;d.append(t.content.cloneNode(true));d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return d}
-$('R').style.backgroundImage=wall;{const c=document.createElement('canvas');c.id='descent';c.width=1080;c.height=1350;c.setAttribute('aria-hidden','true');$('R').append(c,$('tR').content.cloneNode(true))}
+$('R').style.backgroundImage=wall;$('R').append($('tR').content.cloneNode(true));
 const VIEWS=['home',...PAGES,'resume','achievements','search'],lids={},sharp={},soft={};
 const mk=c=>{const e=document.createElement('div');e.className=c;return e};
 function liveBlur(id){return ['b1','b2','b3'].map(c=>{const l=layer($(id),c);l.inert=true;l.setAttribute('aria-hidden','true');return l})}
@@ -476,10 +486,8 @@ $('stage').addEventListener('click',e=>{
   if(app){target=180;setView(app.dataset.view);play(180)}
   else if(pile)openFolder(pile,!e.detail);
   else if(folder&&$('R').contains(e.target)&&!e.target.closest('.panel'))closeFolder();
-  else if($('R').contains(e.target)&&!folder&&!e.target.closest('a,button,.card')&&!reduce.matches){   // tap the wallpaper to start a descent there
-    const b=$('R').getBoundingClientRect();drop((e.clientX-b.left)/b.width*720,(e.clientY-b.top)/b.height*900);born=3.4}
   else if(e.target.closest('.x'))setView('home');
-  else if(narrow&&e.target.closest('.music')){e.preventDefault();focus=!focus;wake()}     // tap the album to move closer to the player, or back
+  else if(narrow&&e.target.closest('.music')&&!(focus&&e.target.closest('a'))){e.preventDefault();focus=!focus;wake()}     // tap this half to move closer, or back
 });
 $('inner').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),L=sharp.search;let n=0;
   L.querySelectorAll('.hit').forEach(h=>n+=!(h.hidden=!h.dataset.words.includes(q)));L.querySelector('.none').hidden=n>0});
@@ -492,34 +500,14 @@ addEventListener('pointermove',e=>{if(!grab)return;if(locked){if(grab.y-e.client
   go(Math.acos(clamp(grab.c+dx/(W*scale),-1,1))*180/Math.PI)});
 for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>grab=null);
 
-/* ---------- live: gradient descent on the wallpaper, waves and tilt ---------- */
-const sky=$('descent').getContext('2d'),runs=[],STARTS=[[455,175],[560,300],[520,430],[185,640],[330,165],[500,660]];let nextStart=0,born=0;
-// Heavy-ball descent on the same surface the wallpaper is drawn from. Pane units; the wallpaper is offset by 440.
-const at=(x,y)=>loss((x+440)/1160,y/900);
-function drop(x,y,mine){runs.push({x,y,vx:0,vy:0,path:[[x,y]],age:0,rest:0,mine});if(runs.length>5)runs.shift()}
-function descend(dt){
-  born-=dt;if(born<=0){const[x,y]=STARTS[nextStart++%STARTS.length];drop(x+Math.random()*24-12,y+Math.random()*24-12);born=3.4}
-  sky.setTransform(1.5,0,0,1.5,0,0);sky.clearRect(0,0,720,900);sky.lineCap=sky.lineJoin='round';
-  for(let i=runs.length;i--;){const b=runs[i];b.age+=dt;
-    for(let n=0;n<2&&!b.rest;n++){const gx=(at(b.x+2,b.y)-at(b.x-2,b.y))/4,gy=(at(b.x,b.y+2)-at(b.x,b.y-2))/4;
-      b.vx=b.vx*.955-gx*21;b.vy=b.vy*.955-gy*21;b.x+=b.vx;b.y+=b.vy;b.path.push([b.x,b.y]);
-      if((b.path.length>60&&Math.hypot(b.vx,b.vy)<.04)||b.path.length>900)b.rest=b.age}
-    const fade=b.rest?Math.max(0,1-(b.age-b.rest-1.2)/1.2):1;if(!fade){runs.splice(i,1);continue}
-    const p=b.path,n=p.length,a=Math.min(1,fade);
-    sky.strokeStyle='#000';sky.lineWidth=3;
-    for(let q=Math.max(1,n-170);q<n;q+=5){sky.globalAlpha=a*.85*(1-(n-q)/170);sky.beginPath();sky.moveTo(...p[q-1]);for(let z=q;z<Math.min(n,q+5);z++)sky.lineTo(...p[z]);sky.stroke()}
-    sky.globalAlpha=a*.28;sky.fillStyle='#000';sky.beginPath();sky.arc(b.x,b.y,13,0,7);sky.fill();
-    sky.globalAlpha=a;sky.beginPath();sky.arc(b.x,b.y,5.5,0,7);sky.fill();
-    if(i===runs.length-1&&!folder){sky.fillStyle='#000';sky.font='600 15px -apple-system,system-ui,sans-serif';const edge=b.x>470;sky.textAlign=edge?'center':'left';sky.fillText('loss '+Math.max(0,at(b.x,b.y)).toFixed(2),edge?Math.max(526,Math.min(b.x,538)):b.x+18,b.y+(edge?30:5))}
-  }
-  sky.globalAlpha=1}
+/* ---------- live: waves and tilt ---------- */
 let beat=0,odd=false;
 function live(now){
   const dt=Math.min(.05,(now-beat)/1000);beat=now;time+=dt;
   ptr.on+=(ptr.want-ptr.on)*(1-Math.exp(-dt*5));
   const k=1-Math.exp(-dt*6),amt=ptr.on*(grab||tween?0:1),gx=(ptr.x/innerWidth-.5)*2,gy=(ptr.y/innerHeight-.5)*2;
   tilt.x+=(-gy*4*amt-tilt.x)*k;tilt.y+=(gx*6*amt-tilt.y)*k;if(Math.abs(tilt.x)+Math.abs(tilt.y)<.01)tilt.x=tilt.y=0;
-  pose();if(odd=!odd)drawField(cur);descend(dt);
+  pose();if(odd=!odd)drawField(cur);
   requestAnimationFrame(live)}
 if(matchMedia('(hover:hover)').matches){
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(ptr.on<.02){ptr.x=e.clientX;ptr.y=e.clientY}ptr.x=e.clientX;ptr.y=e.clientY;ptr.want=1});
