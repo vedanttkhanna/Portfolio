@@ -504,11 +504,11 @@ function descend(dt){
       if((b.path.length>60&&Math.hypot(b.vx,b.vy)<.04)||b.path.length>900)b.rest=b.age}
     const fade=b.rest?Math.max(0,1-(b.age-b.rest-1.2)/1.2):1;if(!fade){runs.splice(i,1);continue}
     const p=b.path,n=p.length,a=Math.min(1,fade);
-    sky.strokeStyle='#34c759';sky.lineWidth=3;
+    sky.strokeStyle='#000';sky.lineWidth=3;
     for(let q=Math.max(1,n-170);q<n;q+=5){sky.globalAlpha=a*.85*(1-(n-q)/170);sky.beginPath();sky.moveTo(...p[q-1]);for(let z=q;z<Math.min(n,q+5);z++)sky.lineTo(...p[z]);sky.stroke()}
-    sky.globalAlpha=a*.28;sky.fillStyle='#34c759';sky.beginPath();sky.arc(b.x,b.y,13,0,7);sky.fill();
+    sky.globalAlpha=a*.28;sky.fillStyle='#000';sky.beginPath();sky.arc(b.x,b.y,13,0,7);sky.fill();
     sky.globalAlpha=a;sky.beginPath();sky.arc(b.x,b.y,5.5,0,7);sky.fill();
-    if(i===runs.length-1){sky.fillStyle='#000';sky.font='600 15px -apple-system,system-ui,sans-serif';const left=b.x>480;sky.textAlign=left?'right':'left';sky.fillText('loss '+Math.max(0,at(b.x,b.y)).toFixed(2),b.x+(left?-18:18),b.y+5)}
+    if(i===runs.length-1){sky.fillStyle='#000';sky.font='600 15px -apple-system,system-ui,sans-serif';const edge=b.x>470;sky.textAlign=edge?'center':'left';sky.fillText('loss '+Math.max(0,at(b.x,b.y)).toFixed(2),edge?Math.max(526,Math.min(b.x,538)):b.x+18,b.y+(edge?30:5))}
   }
   sky.globalAlpha=1}
 let beat=0,odd=false,artAt=0;
