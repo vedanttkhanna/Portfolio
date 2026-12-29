@@ -112,6 +112,8 @@ a{color:inherit;text-decoration:none}
 .music{height:100%;padding:16px;border-radius:26px;background:#fff;box-shadow:var(--edge);display:flex;flex-direction:column;justify-content:space-between}
 .music img{display:block;width:360px;height:360px;border-radius:12px;box-shadow:0 10px 26px #0004}
 .player{height:152px}
+.far .player{pointer-events:none}      /* too small to use from afar: a tap moves closer first */
+@media (max-height:479px) and (orientation:landscape){#ctl{display:none!important}}
 .player iframe{display:block;width:100%;height:100%;border:0}
 .view{position:relative;isolation:isolate;height:100%;display:flex;flex-direction:column;gap:12px}
 .view::before{content:"";position:absolute;inset:-164px;background:#fff;z-index:-1}
@@ -342,7 +344,7 @@ function loadPlayer(){                                               // Spotify 
   player.src='https://open.spotify.com/embed/track/1hwJKpe0BPUsq6UUrwBWTw?theme=0';
   sharp.home.querySelector('.player').append(player)}
 mount('outer','tR');mount('inner','home');
-function setView(v){if(v===view)return;view=v;mount('inner',v);draw(cur);
+function setView(v){if(v===view)return;view=v;focus=false;mount('inner',v);draw(cur);wake();
   if(cur>90&&!reduce.matches)sharp[v].firstElementChild.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
 
 /* Blurring live content every frame is slow, so each blurred copy is painted once and only faded after that.
@@ -394,7 +396,7 @@ function drawField(deg){
   if(key===fieldKey)return;fieldKey=key;
   const c=field.canvas,cw=Math.round(w*r),ch=Math.round(h*r);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
   field.setTransform(r,0,0,r,0,0);field.clearRect(0,0,w,h);
-  const gap=Math.max(17,Math.sqrt(w*h/3600)),cx=w/2,cy=(h-70)/2,s=H*size/2,k=2*Math.PI/128,ph=deg/180*Math.PI*4+time*1.5;
+  const gap=Math.max(17,Math.sqrt(w*h/3600)),cx=w/2,cy=(h-bar)/2,s=H*size/2,k=2*Math.PI/128,ph=deg/180*Math.PI*4+time*1.5;
   const N=10,sizes=Array.from({length:N},()=>new Path2D());          // ten dot sizes, so the whole grid is only ten fills
   for(let y=cy%gap;y<h+gap;y+=gap)for(let x=cx%gap;x<w+gap;x+=gap){
     let a=(Math.cos(k*Math.hypot(x-cx,y-cy+s)-ph)+Math.cos(k*Math.hypot(x-cx,y-cy-s)-ph))/2;
@@ -403,6 +405,8 @@ function drawField(deg){
   sizes.forEach((p,i)=>{field.fillStyle=`rgba(0,0,0,${.07+i*i*.0042})`;field.fill(p)});
 }
 
+let zoom=0,focus=false,wide=1,bar=70;                                // narrow screens: the open phone is shown whole (zoom 0) or closer on the unfolded half (zoom 1)
+const near=()=>narrow&&(view!=='home'||focus)?1:0;
 let scale=1,size=1,dip=0,narrow=false;                              // size: scale at rest; dip: how far it pulls back mid-fold
 const tilt={x:0,y:0};
 function pose(){$('device').style.transform=(tilt.x||tilt.y?`perspective(1700px) rotateX(${tilt.x.toFixed(3)}deg) rotateY(${tilt.y.toFixed(3)}deg) `:'')+`scale(${scale}) translateX(${-eye}px)`}
@@ -411,8 +415,9 @@ function draw(deg){
   drawField(deg);
   if(deg>1&&!player)loadPlayer();
   const th=deg*Math.PI/180,q=ramp(deg,55,180);
-  eye=W/2*(1-(narrow?2:1)*q);                                        // centres the whole device, or on a narrow screen turns to the unfolded half
-  scale=size*(1-dip*Math.sin(th)**2);                                // the lid swings towards you, so step back to keep it in view
+  eye=W/2*(1-(1+zoom)*q);                                            // centres the whole device, or when zoomed the unfolded half
+  scale=(narrow?size+(wide-size)*q*(1-zoom):size)*(1-dip*Math.sin(th)**2);
+  $('stage').classList.toggle('far',narrow&&zoom<.5);                                // the lid swings towards you, so step back to keep it in view
   pose();
   const flat=body.map(([u,v])=>proj(u,v,0));
   $('baseBody').setAttribute('d',d(flat));
@@ -431,7 +436,7 @@ function draw(deg){
   L.black.style.opacity=.93*(showOut?ramp(deg,38,76):1-ramp(deg,84,138));   // nearly black when side-on
   $('inner').inert=!open;$('inner').style.pointerEvents=open?'auto':'none';
   $('shadow').style.transform=`translateX(${Math.min(0,edge)}px) scaleX(${(W+BZ+FR-Math.min(0,edge))/450})`;
-  if(closed&&target===0&&!tween)setView('home');                      // shutting the phone returns to the home screen
+  if(closed&&target===0&&!tween){focus=false;setView('home')}                      // shutting the phone returns to the home screen
   $('angle').value=Math.round(deg);$('angle').style.setProperty('--p',deg/1.8+'%');$('deg').value=Math.round(deg)+'°';
   $('toggle').textContent=target>90?'Close':'Open';
 }
@@ -441,8 +446,8 @@ let locked=true,settling=true;                                       // settling
 $('R').inert=true;
 const clock=()=>{const n=new Date(),t=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('time').textContent=t;[document,$('tR').content].forEach(r=>r.querySelectorAll('.clock').forEach(e=>e.textContent=t));$('day').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(clock,1000)};
 clock();
-// Unlocking unfolds the phone to the Spotify screen. A narrow screen shows one half at a time, so there it stays on the home half.
-function openUp(){if(!locked)return;unlock();if(!narrow)setTimeout(()=>{if(!target&&!grab)play(180)},380)}
+// Unlocking unfolds the phone to the Spotify screen.
+function openUp(){if(!locked)return;unlock();setTimeout(()=>{if(!target&&!grab)play(180)},380)}
 function unlock(){if(!locked)return;locked=false;const keyed=document.activeElement===$('lock')&&$('lock').matches(':focus-visible');
   $('base').classList.remove('locked');$('R').inert=false;$('lock').inert=true;setTimeout(()=>settling=false,450);
   if(keyed)$('R').querySelector('.app').focus()}
@@ -457,11 +462,12 @@ function tick(now){
   if(tween){const t=clamp((now-tween.t0)/900);cur=tween.from+(target-tween.from)*ease(t);if(t===1)tween=null}
   else cur+=(target-cur)*(1-Math.exp(-dt*15));
   if(!tween&&Math.abs(target-cur)<.05)cur=target;
+  zoom+=(near()-zoom)*(1-Math.exp(-dt*9));if(Math.abs(near()-zoom)<.002)zoom=near();
   draw(cur);
-  if(cur!==target||tween)requestAnimationFrame(tick);else running=false;
+  if(cur!==target||tween||zoom!==near())requestAnimationFrame(tick);else running=false;
 }
 function wake(){
-  if(reduce.matches){const a=target>90?180:0;tween=null;if(a!==shown){shown=a;$('device').animate([{opacity:0},{opacity:1}],{duration:250})}cur=a;draw(a);return}
+  if(reduce.matches){const a=target>90?180:0;tween=null;if(a!==shown){shown=a;$('device').animate([{opacity:0},{opacity:1}],{duration:250})}cur=a;zoom=near();draw(a);return}
   if(!running){running=true;last=performance.now();requestAnimationFrame(tick)}}
 function go(a){clearTimeout(rest);target=a;tween=null;syncScroll(a);wake()}
 function play(a){clearTimeout(rest);target=a;tween={from:cur,t0:performance.now()};syncScroll(a);wake()}
@@ -479,7 +485,8 @@ $('stage').addEventListener('click',e=>{
   if(app){target=180;setView(app.dataset.view);play(180)}
   else if($('R').contains(e.target)&&!e.target.closest('a,button,.card')&&!reduce.matches){   // tap the wallpaper to start a descent there
     const b=$('R').getBoundingClientRect();drop((e.clientX-b.left)/b.width*720,(e.clientY-b.top)/b.height*900);born=3.4}
-  else if(e.target.closest('.x'))narrow?play(0):setView('home');       // on a narrow screen the apps are on the other half
+  else if(e.target.closest('.x'))setView('home');
+  else if(narrow&&e.target.closest('.music')){focus=!focus;wake()}     // tap the album to move closer to the player, or back
 });
 $('inner').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),L=sharp.search;let n=0;
   L.querySelectorAll('.hit').forEach(h=>n+=!(h.hidden=!h.dataset.words.includes(q)));L.querySelector('.none').hidden=n>0});
@@ -527,9 +534,11 @@ if(matchMedia('(hover:hover)').matches){
 
 function fit(){
   narrow=innerWidth<690&&innerHeight>innerWidth;
-  size=Math.min(innerWidth*.94/(narrow?W+BZ+2*FR+12:2*(W+BZ+FR)),(innerHeight-146)/(H+2*(BZ+FR)),1.6);
-  dip=1-Math.min(1,(innerHeight-78)/(size*(H+2*(BZ+FR))*P/(P-W)));
-  $('device').style.top=(innerHeight-70)/2+'px';if(!tween)syncScroll(target);draw(cur)}
+  const low=innerHeight<480&&innerWidth>innerHeight;bar=low?0:70;     // a phone held sideways: no control bar, so the device gets the height
+  wide=innerWidth*.96/(2*(W+BZ+FR));if(!narrow)zoom=0;
+  size=Math.min(innerWidth*.94/(narrow?W+BZ+2*FR+12:2*(W+BZ+FR)),(innerHeight-(low?26:146))/(H+2*(BZ+FR)),1.6);
+  dip=1-Math.min(1,(innerHeight-(low?6:78))/(size*(H+2*(BZ+FR))*P/(P-W)));
+  $('device').style.top=(innerHeight-bar)/2+'px';if(!tween)syncScroll(target);draw(cur)}
 addEventListener('resize',fit);
 $('frame').setAttribute('d',d(rim));
 history.scrollRestoration='manual';fit();if(!reduce.matches)requestAnimationFrame(t=>{beat=t;live(t)});
