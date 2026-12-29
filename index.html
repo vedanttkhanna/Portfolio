@@ -76,9 +76,8 @@ a{color:inherit;text-decoration:none}
 .card{margin:0 -4px;background:#fff;color:#000;box-shadow:var(--edge);border-radius:40px;padding:26px 20px 20px}
 .name{white-space:nowrap;font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.03em;padding:0 8px}
 .lead{text-wrap:balance;font-size:17.5px;line-height:1.32;letter-spacing:-.01em;margin-top:9px;padding:0 8px}
-.sub{font-size:15px;color:var(--soft);margin:20px 0 8px 8px}
-.event{display:block;width:100%;text-align:left;position:relative;background:#f2f2f4;color:var(--soft);border-radius:14px;padding:8px 12px 9px 19px;font-size:15px;line-height:1.3}
-.event::before{content:"";position:absolute;left:7px;top:7px;bottom:7px;width:4px;border-radius:2px;background:#ff3b30}
+.event{display:flex;align-items:center;gap:12px;margin-top:22px;background:#f2f2f4;color:var(--soft);border-radius:16px;padding:10px 14px;font-size:16px;line-height:1.3}
+.event svg{flex:none;width:40px;height:40px;padding:8px;border-radius:11px;background:#000;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .event b{display:block;color:#000;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .made{display:block;width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:24px;height:48px;font-size:17px;font-weight:600}
 .event:active,.made:active{opacity:.6}
@@ -180,8 +179,7 @@ a.row:hover{background:#f5f5f7}
 <template id="tR"><div class="screen"><div class="cam"></div><div class="home">
   <div class="main">
     <section class="card"><h1 class="name">Vedant Khanna</h1><p class="lead">Second-year Engineering Physics student at DTU building LLM, speech and computer vision systems.</p>
-      <p class="sub">Summer 2026</p>
-      <button class="event" data-view="experience"><b>AI/ML Research Intern</b>DTU, June to August</button>
+      <a class="event" href="mailto:khannavedant8@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M3.500 7l8.500 6.500L20.500 7"/></svg><span><b>Let’s connect</b><span class="mail" aria-live="polite">khannavedant8@gmail.com</span></span></a>
       <button class="made" data-view="resume">View résumé</button></section>
     
   </div>
@@ -443,6 +441,8 @@ let locked=true,settling=true;                                       // settling
 $('R').inert=true;
 const clock=()=>{const n=new Date(),t=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('time').textContent=t;[document,$('tR').content].forEach(r=>r.querySelectorAll('.clock').forEach(e=>e.textContent=t));$('day').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(clock,1000)};
 clock();
+// Unlocking unfolds the phone to the Spotify screen. A narrow screen shows one half at a time, so there it stays on the home half.
+function openUp(){if(!locked)return;unlock();if(!narrow)setTimeout(()=>{if(!target&&!grab)play(180)},380)}
 function unlock(){if(!locked)return;locked=false;const keyed=document.activeElement===$('lock')&&$('lock').matches(':focus-visible');
   $('base').classList.remove('locked');$('R').inert=false;$('lock').inert=true;setTimeout(()=>settling=false,450);
   if(keyed)$('R').querySelector('.app').focus()}
@@ -466,14 +466,16 @@ function wake(){
 function go(a){clearTimeout(rest);target=a;tween=null;syncScroll(a);wake()}
 function play(a){clearTimeout(rest);target=a;tween={from:cur,t0:performance.now()};syncScroll(a);wake()}
 
-addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;if(settling&&!target){unlock();syncScroll(0);return}expectY=-1;tween=null;target=clamp(scrollY/range())*180;wake();
+addEventListener('scroll',()=>{if(Math.abs(scrollY-expectY)<2)return;if(settling&&!target){openUp();syncScroll(0);return}expectY=-1;tween=null;target=clamp(scrollY/range())*180;wake();
   clearTimeout(rest);rest=setTimeout(()=>{if(target>155&&target<180)play(180);else if(target>0&&target<25)play(0)},220)},{passive:true});   // nearly flat or nearly shut: finish the job
 $('angle').oninput=e=>go(+e.target.value);
-$('lock').onclick=()=>{if(!dragged)unlock()};
+$('lock').onclick=()=>{if(!dragged)openUp()};
 $('toggle').onclick=()=>{if(locked){unlock();setTimeout(()=>play(180),380)}else play(target>90?0:180)};
 $('stage').addEventListener('click',e=>{
   if(dragged&&e.detail){e.preventDefault();return}                   // detail is 0 for keyboard clicks, which are never drags
-  const app=e.target.closest('[data-view]');
+  const app=e.target.closest('[data-view]'),mail=e.target.closest('.event')?.querySelector('.mail');
+  if(mail)navigator.clipboard?.writeText('khannavedant8@gmail.com').then(()=>{   // not everyone has a mail app set up, so the address is copied too
+    mail.textContent='Email copied';clearTimeout(mail.back);mail.back=setTimeout(()=>mail.textContent='khannavedant8@gmail.com',1800)},()=>{});
   if(app){target=180;setView(app.dataset.view);play(180)}
   else if($('R').contains(e.target)&&!e.target.closest('a,button,.card')&&!reduce.matches){   // tap the wallpaper to start a descent there
     const b=$('R').getBoundingClientRect();drop((e.clientX-b.left)/b.width*720,(e.clientY-b.top)/b.height*900);born=3.4}
@@ -485,7 +487,7 @@ $('stage').addEventListener('dragstart',e=>e.preventDefault());
 
 let grab=null,dragged=false;
 $('stage').addEventListener('pointerdown',e=>{dragged=false;if(e.button||e.target.closest('#ctl,input'))return;grab={x:e.clientX,y:e.clientY,c:Math.cos(cur*Math.PI/180)}});
-addEventListener('pointermove',e=>{if(!grab)return;if(locked){if(grab.y-e.clientY>30){unlock();grab=null;dragged=true}return}const dx=e.clientX-grab.x;if(!dragged&&Math.abs(dx)<6)return;
+addEventListener('pointermove',e=>{if(!grab)return;if(locked){if(grab.y-e.clientY>30){openUp();grab=null;dragged=true}return}const dx=e.clientX-grab.x;if(!dragged&&Math.abs(dx)<6)return;
   if(!dragged){dragged=true;$('stage').setPointerCapture(e.pointerId)}
   go(Math.acos(clamp(grab.c+dx/(W*scale),-1,1))*180/Math.PI)});
 for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>grab=null);
